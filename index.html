@@ -252,6 +252,11 @@
     <section class="hero" id="inicio" data-hero data-spy="inicio">
       <div class="wrap">
         <div class="hero-frame">
+          <form class="hero-search" role="search" data-hero-search>
+            <label class="sr" for="hero-busca">Pesquisar filtros, linhas e indústrias</label>
+            <input id="hero-busca" type="search" placeholder="O que você está procurando?" autocomplete="off">
+            <button type="submit" aria-label="Pesquisar"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+          </form>
           <div class="hero-media">
             <img src="img/hero.jpg" width="1920" height="960" fetchpriority="high" data-hero-image
                  alt="Filtros multibolsas, filtro plano e rolo de manta filtrante da YVYTU em um ambiente industrial claro.">
@@ -271,8 +276,6 @@
          =================================================================== -->
     <section class="section section-top-0" id="produtos" data-spy="produtos">
       <div class="wrap">
-        <h2 data-reveal="up">O que fazemos</h2>
-
         <div class="duo" data-reveal-group="up">
           <article class="card" data-reveal>
             <div class="card-media">
@@ -281,18 +284,26 @@
             </div>
             <h3>Produtos</h3>
             <p>De mantas a filtros absolutos: elementos filtrantes em diferentes eficiências para ambientes comerciais e industriais.</p>
-            <a class="more" href="#linhas" data-line="mantas">Saiba mais<span class="sr"> sobre os produtos</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="more more-all" href="produtos/index.html">Saiba mais<span class="sr"> sobre os produtos</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
 
-          <article class="card" data-reveal>
-            <div class="card-media">
-              <img src="img/complementos.jpg" width="1012" height="496" loading="lazy"
-                   alt="Complementos YVYTU: filtro de carvão ativado, caixa para duto e caixas terminais.">
-            </div>
-            <h3>Complementos</h3>
-            <p>Filtros de carvão ativado, caixa para duto e caixas terminais que completam o sistema de filtragem.</p>
-            <a class="more" href="#linhas" data-line="complementos">Saiba mais<span class="sr"> sobre os complementos</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </article>
+          <div class="minis">
+            <article class="card mini" data-reveal>
+              <h3>Mantas</h3>
+              <p>Meio filtrante em rolo, de kraft, fibra de vidro ou fibra sintética.</p>
+              <a class="more" href="produtos/mantas.html">Saiba mais<span class="sr"> sobre as mantas</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+            <article class="card mini" data-reveal>
+              <h3>Filtros</h3>
+              <p>Grossos, finos e absolutos para cada etapa da filtragem do ar.</p>
+              <a class="more" href="produtos/filtros.html">Saiba mais<span class="sr"> sobre os filtros</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+            <article class="card mini" data-reveal>
+              <h3>Complementos</h3>
+              <p>Carvão ativado, caixas e caixilhos que completam o sistema.</p>
+              <a class="more" href="produtos/complementos.html">Saiba mais<span class="sr"> sobre os complementos</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -315,14 +326,9 @@
             <p class="statement">Fabricamos e comercializamos elementos filtrantes, mantas e acessórios para ar ambiente nas diferentes eficiências, de acordo com a norma ABNT NBR&nbsp;7256.</p>
             <p>Isso nos possibilita atender todos os segmentos da indústria, principalmente o farmacêutico, hospitalar, alimentício, energético e automotivo.</p>
             <p>Temos o compromisso de fornecer produtos para garantir a solução com o melhor custo-benefício, no intuito de satisfazer às expectativas de nossos clientes.</p>
+            <button class="btn" type="button" data-open="politica">Ver política de qualidade</button>
           </div>
         </div>
-
-        <ul class="stats" data-reveal-group="up">
-          <li data-reveal><strong data-counter="17">17</strong><span>modelos de filtros e mantas no catálogo</span></li>
-          <li data-reveal><strong data-counter="5">5</strong><span>complementos para o sistema de filtragem</span></li>
-          <li data-reveal><strong data-counter="5">5</strong><span>segmentos principais da indústria</span></li>
-        </ul>
       </div>
     </section>
 
@@ -451,7 +457,7 @@
         <div class="catalog">
           <figure class="gallery" data-reveal="left">
             <div class="gallery-stage">
-              <img src="img/linhas/mantas.jpg" width="1100" height="860" data-gallery-image alt="Rolos de manta filtrante de fibra de vidro e fibra sintética.">
+              <a class="gallery-link" href="produtos/mantas.html" data-gallery-link aria-label="Ver a página da categoria"><img src="img/linhas/mantas.jpg" width="1100" height="860" data-gallery-image alt="Rolos de manta filtrante de fibra de vidro e fibra sintética."></a>
             </div>
             <figcaption data-gallery-caption>Mantas em rolo, em fibra de vidro, fibra sintética e kraft.</figcaption>
           </figure>
@@ -459,75 +465,80 @@
           <div class="acc" data-accordion data-catalog data-reveal="right">
 
             <div class="acc-item">
-              <h3><button class="acc-trigger" type="button" id="t-mantas" aria-expanded="true" aria-controls="p-mantas" data-key="mantas"
+              <h3><button class="acc-trigger" type="button" id="t-mantas" aria-expanded="true" aria-controls="p-mantas" data-key="mantas" data-page="produtos/mantas.html"
                           data-img="img/linhas/mantas.jpg" data-alt="Rolos de manta filtrante de fibra de vidro e fibra sintética."
                           data-caption="Mantas em rolo, em fibra de vidro, fibra sintética e kraft.">Mantas<small>3 modelos</small><svg aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
               <div class="acc-panel" id="p-mantas" role="region" aria-labelledby="t-mantas"><div>
                 <ul class="lines">
-                  <li><img src="img/linhas/mkt.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha MKT</strong><span>Kraft com dobras perfuradas sobrepostas</span></p></li>
-                  <li><img src="img/linhas/mv.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha MV</strong><span>Paint Stop em fibra de vidro, densidade progressiva</span></p></li>
-                  <li><img src="img/linhas/ms.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha MS</strong><span>Fibra sintética, termofixadas e/ou com respaldo</span></p></li>
+                  <li><img src="img/linhas/mkt.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha MKT</strong><span>Kraft com dobras perfuradas sobrepostas</span></p><a class="line-link" href="produtos/mantas.html#linha-mkt" aria-label="Ver Linha MKT"></a></li>
+                  <li><img src="img/linhas/mv.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha MV</strong><span>Paint Stop em fibra de vidro, densidade progressiva</span></p><a class="line-link" href="produtos/mantas.html#linha-mv" aria-label="Ver Linha MV"></a></li>
+                  <li><img src="img/linhas/ms.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha MS</strong><span>Fibra sintética, termofixadas e/ou com respaldo</span></p><a class="line-link" href="produtos/mantas.html#linha-ms" aria-label="Ver Linha MS"></a></li>
                 </ul>
+                <a class="more acc-all" href="produtos/mantas.html">Ver a página de mantas<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div></div>
             </div>
 
             <div class="acc-item">
-              <h3><button class="acc-trigger" type="button" id="t-grossos" aria-expanded="false" aria-controls="p-grossos" data-key="grossos"
+              <h3><button class="acc-trigger" type="button" id="t-grossos" aria-expanded="false" aria-controls="p-grossos" data-key="grossos" data-page="produtos/filtros-grossos.html"
                           data-img="img/linhas/grossos.jpg" data-alt="Filtros planos e plissado com moldura em papelão."
                           data-caption="Filtros grossos: planos, plissados, multibolsa e gaiola.">Filtros grossos<small>6 modelos</small><svg aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
               <div class="acc-panel" id="p-grossos" role="region" aria-labelledby="t-grossos"><div>
                 <ul class="lines">
-                  <li><img src="img/linhas/lg.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha LG</strong><span>Plano metálico, moldura galvanizada, meio filtrante em chapa expandida</span></p></li>
-                  <li><img src="img/linhas/zc.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha ZC</strong><span>Plissado encartonado, zigue-zague, meio filtrante em fibra sintética</span></p></li>
-                  <li><img src="img/linhas/lc-s.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha LC</strong><span>Plano encartonado, meio filtrante em fibra sintética</span></p></li>
-                  <li><img src="img/linhas/lc-v.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha LC</strong><span>Plano encartonado, meio filtrante em fibra de vidro</span></p></li>
-                  <li><img src="img/linhas/jg.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha JG</strong><span>Gaiola galvanizada, meio filtrante em fibra sintética</span></p></li>
-                  <li><img src="img/linhas/bg.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha BG</strong><span>Multibolsa, moldura galvanizada, fibra sintética com bactericida, termossoldada</span></p></li>
+                  <li><img src="img/linhas/lg.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha LG</strong><span>Plano metálico, moldura galvanizada, meio filtrante em chapa expandida</span></p><a class="line-link" href="produtos/filtros-grossos.html#linha-l" aria-label="Ver Linha LG"></a></li>
+                  <li><img src="img/linhas/zc.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha ZC</strong><span>Plissado encartonado, zigue-zague, meio filtrante em fibra sintética</span></p><a class="line-link" href="produtos/filtros-grossos-zc.html" aria-label="Ver Linha ZC"></a></li>
+                  <li><img src="img/linhas/lc-s.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha LC</strong><span>Plano encartonado, meio filtrante em fibra sintética</span></p><a class="line-link" href="produtos/filtros-grossos-lc.html" aria-label="Ver Linha LC"></a></li>
+                  <li><img src="img/linhas/lc-v.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha LC</strong><span>Plano encartonado, meio filtrante em fibra de vidro</span></p><a class="line-link" href="produtos/filtros-grossos.html#linhas-da-categoria" aria-label="Ver Linha LC"></a></li>
+                  <li><img src="img/linhas/jg.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha JG</strong><span>Gaiola galvanizada, meio filtrante em fibra sintética</span></p><a class="line-link" href="produtos/filtros-grossos.html#linha-j" aria-label="Ver Linha JG"></a></li>
+                  <li><img src="img/linhas/bg.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha BG</strong><span>Multibolsa, moldura galvanizada, fibra sintética com bactericida, termossoldada</span></p><a class="line-link" href="produtos/filtros-grossos-multibolsa.html" aria-label="Ver Linha BG"></a></li>
                 </ul>
+                <a class="more acc-all" href="produtos/filtros-grossos.html">Ver a página de filtros grossos<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div></div>
             </div>
 
             <div class="acc-item">
-              <h3><button class="acc-trigger" type="button" id="t-finos" aria-expanded="false" aria-controls="p-finos" data-key="finos"
+              <h3><button class="acc-trigger" type="button" id="t-finos" aria-expanded="false" aria-controls="p-finos" data-key="finos" data-page="produtos/filtros-finos.html"
                           data-img="img/linhas/finos.jpg" data-alt="Filtro multibolsas e filtro fino cunha."
                           data-caption="Filtros finos: multibolsas, diedros e plissados.">Filtros finos<small>4 modelos</small><svg aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
               <div class="acc-panel" id="p-finos" role="region" aria-labelledby="t-finos"><div>
                 <ul class="lines">
-                  <li><img src="img/linhas/yp.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha YP</strong><span>Diedro, moldura em plástico, meio filtrante em microfibra de vidro, miniplissados</span></p></li>
-                  <li><img src="img/linhas/pgf.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha PGF</strong><span>Plissados profundos, moldura galvanizada, separadores de alumínio, microfibra de vidro</span></p></li>
-                  <li><img src="img/linhas/rgf.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha RGF</strong><span>Plano, moldura galvanizada, microfibra de vidro, miniplissados</span></p></li>
-                  <li><img src="img/linhas/bg.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha BG</strong><span>Multibolsa, moldura galvanizada, fibra sintética com bactericida, termossoldada</span></p></li>
+                  <li><img src="img/linhas/yp.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha YP</strong><span>Diedro, moldura em plástico, meio filtrante em microfibra de vidro, miniplissados</span></p><a class="line-link" href="produtos/filtros-finos-y.html" aria-label="Ver Linha YP"></a></li>
+                  <li><img src="img/linhas/pgf.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha PGF</strong><span>Plissados profundos, moldura galvanizada, separadores de alumínio, microfibra de vidro</span></p><a class="line-link" href="produtos/filtros-finos-separador-aluminio.html" aria-label="Ver Linha PGF"></a></li>
+                  <li><img src="img/linhas/rgf.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha RGF</strong><span>Plano, moldura galvanizada, microfibra de vidro, miniplissados</span></p><a class="line-link" href="produtos/filtros-finos-rg.html" aria-label="Ver Linha RGF"></a></li>
+                  <li><img src="img/linhas/bg.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha BG</strong><span>Multibolsa, moldura galvanizada, fibra sintética com bactericida, termossoldada</span></p><a class="line-link" href="produtos/filtros-finos-multibolsa.html" aria-label="Ver Linha BG"></a></li>
                 </ul>
+                <a class="more acc-all" href="produtos/filtros-finos.html">Ver a página de filtros finos<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div></div>
             </div>
 
             <div class="acc-item">
-              <h3><button class="acc-trigger" type="button" id="t-absolutos" aria-expanded="false" aria-controls="p-absolutos" data-key="absolutos"
+              <h3><button class="acc-trigger" type="button" id="t-absolutos" aria-expanded="false" aria-controls="p-absolutos" data-key="absolutos" data-page="produtos/filtros-absolutos.html"
                           data-img="img/linhas/absolutos.jpg" data-alt="Filtros absoluto cunha, HEPA e com separador de alumínio."
                           data-caption="Filtros absolutos HEPA, em diedro, plano e com separador de alumínio.">Filtros absolutos<small>5 modelos</small><svg aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
               <div class="acc-panel" id="p-absolutos" role="region" aria-labelledby="t-absolutos"><div>
                 <ul class="lines">
-                  <li><img src="img/linhas/ygh-aba.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha YGH com aba</strong><span>Diedro, moldura galvanizada, microfibra de vidro, miniplissados com aba</span></p></li>
-                  <li><img src="img/linhas/ygh.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha YGH</strong><span>Diedro, moldura galvanizada, microfibra de vidro, miniplissados</span></p></li>
-                  <li><img src="img/linhas/ke.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha KE</strong><span>Monobloco, moldura em alumínio anodizado</span></p></li>
-                  <li><img src="img/linhas/rgh.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha RGH</strong><span>Plano, moldura galvanizada, microfibra de vidro, miniplissados</span></p></li>
-                  <li><img src="img/linhas/pgh.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha PGH</strong><span>Plissados profundos, moldura galvanizada, separadores de alumínio, microfibra de vidro</span></p></li>
+                  <li><img src="img/linhas/ygh-aba.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha YGH com aba</strong><span>Diedro, moldura galvanizada, microfibra de vidro, miniplissados com aba</span></p><a class="line-link" href="produtos/filtros-absolutos-y.html" aria-label="Ver Linha YGH com aba"></a></li>
+                  <li><img src="img/linhas/ygh.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha YGH</strong><span>Diedro, moldura galvanizada, microfibra de vidro, miniplissados</span></p><a class="line-link" href="produtos/filtros-absolutos-y.html" aria-label="Ver Linha YGH"></a></li>
+                  <li><img src="img/linhas/ke.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha KE</strong><span>Monobloco, moldura em alumínio anodizado</span></p><a class="line-link" href="produtos/filtros-absolutos.html#linha-k" aria-label="Ver Linha KE"></a></li>
+                  <li><img src="img/linhas/rgh.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha RGH</strong><span>Plano, moldura galvanizada, microfibra de vidro, miniplissados</span></p><a class="line-link" href="produtos/filtros-absolutos-rg.html" aria-label="Ver Linha RGH"></a></li>
+                  <li><img src="img/linhas/pgh.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha PGH</strong><span>Plissados profundos, moldura galvanizada, separadores de alumínio, microfibra de vidro</span></p><a class="line-link" href="produtos/filtros-absolutos-separador-aluminio.html" aria-label="Ver Linha PGH"></a></li>
                 </ul>
+                <a class="more acc-all" href="produtos/filtros-absolutos.html">Ver a página de filtros absolutos<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div></div>
             </div>
 
             <div class="acc-item">
-              <h3><button class="acc-trigger" type="button" id="t-complementos" aria-expanded="false" aria-controls="p-complementos" data-key="complementos"
+              <h3><button class="acc-trigger" type="button" id="t-complementos" aria-expanded="false" aria-controls="p-complementos" data-key="complementos" data-page="produtos/complementos.html"
                           data-img="img/complementos.jpg" data-alt="Filtro de carvão ativado, caixa para duto e caixas terminais."
                           data-caption="Complementos: carvão ativado e caixas.">Complementos<small>5 itens</small><svg aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
               <div class="acc-panel" id="p-complementos" role="region" aria-labelledby="t-complementos"><div>
                 <ul class="lines">
-                  <li><img src="img/linhas/cp.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha CP</strong><span>Carvão ativado, moldura em plástico</span></p></li>
-                  <li><img src="img/linhas/duto.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Caixa para duto</strong><span>Alojamento do filtro na rede de dutos</span></p></li>
-                  <li><img src="img/linhas/inox.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Caixa terminal inoxidável</strong><span>Com difusor perfurado</span></p></li>
-                  <li><img src="img/linhas/lateral.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Caixa terminal lateral</strong><span>Com entrada lateral retangular</span></p></li>
-                  <li><img src="img/linhas/superior.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Caixa terminal superior</strong><span>Com entrada superior redonda</span></p></li>
+                  <li><img src="img/linhas/cp.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Linha CP</strong><span>Carvão ativado, moldura em plástico</span></p><a class="line-link" href="produtos/complementos.html#linha-cp" aria-label="Ver Linha CP"></a></li>
+                  <li><img src="img/linhas/duto.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Caixa para duto</strong><span>Alojamento do filtro na rede de dutos</span></p><a class="line-link" href="produtos/complementos.html#caixa-duto" aria-label="Ver Caixa para duto"></a></li>
+                  <li><img src="img/linhas/inox.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Caixa terminal inoxidável</strong><span>Com difusor perfurado</span></p><a class="line-link" href="produtos/complementos.html#caixas-terminais" aria-label="Ver Caixa terminal inoxidável"></a></li>
+                  <li><img src="img/linhas/lateral.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Caixa terminal lateral</strong><span>Com entrada lateral retangular</span></p><a class="line-link" href="produtos/complementos.html#caixas-terminais" aria-label="Ver Caixa terminal lateral"></a></li>
+                  <li><img src="img/linhas/superior.jpg" width="200" height="200" loading="lazy" alt=""><p><strong>Caixa terminal superior</strong><span>Com entrada superior redonda</span></p><a class="line-link" href="produtos/complementos.html#caixas-terminais" aria-label="Ver Caixa terminal superior"></a></li>
                 </ul>
+                <a class="more acc-all" href="produtos/complementos.html">Ver a página de complementos<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
               </div></div>
             </div>
 
@@ -545,60 +556,167 @@
       <div class="wrap">
         <h2 data-reveal="up">Indústrias que atendemos</h2>
 
-        <ul class="industries" data-reveal-group="up">
-          <li data-reveal>
-            <h3>Farmacêutica</h3>
-            <button class="industry" type="button" data-open="contato" aria-label="Fale conosco sobre a indústria farmacêutica" style="--a:#1b6fd8; --b:#043b86">
-              <svg class="industry-icon" aria-hidden="true"><use href="#i-science"/></svg>
-              <span class="industry-go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </button>
-          </li>
-          <li data-reveal>
-            <h3>Hospitalar</h3>
-            <button class="industry" type="button" data-open="contato" aria-label="Fale conosco sobre a área hospitalar" style="--a:#0a5cc4; --b:#072a63">
-              <svg class="industry-icon" aria-hidden="true"><use href="#i-hospital"/></svg>
-              <span class="industry-go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </button>
-          </li>
-          <li data-reveal>
-            <h3>Alimentícia</h3>
-            <button class="industry" type="button" data-open="contato" aria-label="Fale conosco sobre a indústria alimentícia" style="--a:#2a86e0; --b:#0950b8">
-              <svg class="industry-icon" aria-hidden="true"><use href="#i-food"/></svg>
-              <span class="industry-go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </button>
-          </li>
-          <li data-reveal>
-            <h3>Energética</h3>
-            <button class="industry" type="button" data-open="contato" aria-label="Fale conosco sobre a indústria energética" style="--a:#0b469c; --b:#051c48">
-              <svg class="industry-icon" aria-hidden="true"><use href="#i-bolt"/></svg>
-              <span class="industry-go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </button>
-          </li>
-          <li data-reveal>
-            <h3>Automotiva</h3>
-            <button class="industry" type="button" data-open="contato" aria-label="Fale conosco sobre a indústria automotiva" style="--a:#1560b8; --b:#0a2a5e">
-              <svg class="industry-icon" aria-hidden="true"><use href="#i-car"/></svg>
-              <span class="industry-go"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </button>
-          </li>
-        </ul>
+        <div class="acc ind-acc" data-accordion data-reveal="up">
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" id="t-ind-farma" aria-expanded="true" aria-controls="p-ind-farma"><svg class="ind-icon" aria-hidden="true"><use href="#i-science"/></svg>Farmacêutica<svg class="ind-seta" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+            <div class="acc-panel" id="p-ind-farma" role="region" aria-labelledby="t-ind-farma"><div>
+              <div class="ind-texto">
+                <p>Na indústria farmacêutica, o ar faz parte do processo. Partículas e microrganismos em suspensão podem contaminar matérias-primas, comprometer lotes inteiros e colocar em risco a segurança do paciente. Por isso, áreas de produção, pesagem, envase e laboratórios trabalham com filtragem em etapas: filtros grossos protegem o sistema, filtros finos retêm partículas menores e filtros absolutos fazem a barreira final em salas limpas, capelas de fluxo laminar e cabines de pesagem. A YVYTU fabrica elementos filtrantes de acordo com a norma ABNT NBR 7256 e ajuda a escolher a combinação adequada para cada ambiente e exigência de projeto.</p>
+                <button class="more" type="button" data-open="contato">Fale conosco<span class="sr"> sobre a indústria farmacêutica</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" id="t-ind-hospital" aria-expanded="false" aria-controls="p-ind-hospital"><svg class="ind-icon" aria-hidden="true"><use href="#i-hospital"/></svg>Hospitalar<svg class="ind-seta" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+            <div class="acc-panel" id="p-ind-hospital" role="region" aria-labelledby="t-ind-hospital"><div>
+              <div class="ind-texto">
+                <p>Em hospitais, clínicas e laboratórios, a qualidade do ar interfere diretamente na recuperação dos pacientes e na proteção das equipes. Centros cirúrgicos, unidades de terapia intensiva, isolamentos e farmácias de manipulação precisam de ar com controle rigoroso de partículas. A norma ABNT NBR 7256 trata do tratamento de ar em estabelecimentos de saúde, e a YVYTU fabrica seus elementos filtrantes de acordo com ela. A solução combina pré-filtragem, filtros finos e, nas áreas críticas, filtros absolutos, além de filtros para cabines de segurança biológica. A troca periódica e o alojamento correto mantêm o desempenho do sistema ao longo do tempo.</p>
+                <button class="more" type="button" data-open="contato">Fale conosco<span class="sr"> sobre a área hospitalar</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" id="t-ind-alimentos" aria-expanded="false" aria-controls="p-ind-alimentos"><svg class="ind-icon" aria-hidden="true"><use href="#i-food"/></svg>Alimentícia<svg class="ind-seta" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+            <div class="acc-panel" id="p-ind-alimentos" role="region" aria-labelledby="t-ind-alimentos"><div>
+              <div class="ind-texto">
+                <p>Na produção de alimentos e bebidas, o ar que circula pela fábrica entra em contato com ingredientes, embalagens e equipamentos. Poeira, fiapos, farinha em suspensão e microrganismos podem afetar o sabor, a validade e a segurança do produto. A filtragem adequada ajuda a manter áreas de preparo, envase e embalagem mais limpas e protege os sistemas de ventilação e climatização contra o acúmulo de resíduos. A YVYTU oferece mantas, filtros planos e plissados para a primeira barreira, multibolsas e filtros finos para as etapas seguintes e filtros absolutos quando o processo exige. Cada projeto é definido conforme o ambiente.</p>
+                <button class="more" type="button" data-open="contato">Fale conosco<span class="sr"> sobre a indústria alimentícia</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" id="t-ind-energia" aria-expanded="false" aria-controls="p-ind-energia"><svg class="ind-icon" aria-hidden="true"><use href="#i-bolt"/></svg>Energética<svg class="ind-seta" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+            <div class="acc-panel" id="p-ind-energia" role="region" aria-labelledby="t-ind-energia"><div>
+              <div class="ind-texto">
+                <p>Usinas, subestações, salas de controle e casas de máquinas dependem de equipamentos que precisam trabalhar sem interrupção. Poeira e fuligem no ar de admissão aceleram o desgaste, reduzem a troca de calor e aumentam a necessidade de manutenção em turbinas, geradores, painéis e sistemas de ventilação. Filtros bem dimensionados ajudam a preservar o desempenho e a vida útil desses ativos. A YVYTU fornece pré-filtros, multibolsas para altas vazões e muita concentração de partículas, filtros com separadores de alumínio e projetos especiais. Informe a vazão, o ambiente e o tipo de contaminante para indicarmos a melhor configuração.</p>
+                <button class="more" type="button" data-open="contato">Fale conosco<span class="sr"> sobre a indústria energética</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-trigger" type="button" id="t-ind-auto" aria-expanded="false" aria-controls="p-ind-auto"><svg class="ind-icon" aria-hidden="true"><use href="#i-car"/></svg>Automotiva<svg class="ind-seta" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+            <div class="acc-panel" id="p-ind-auto" role="region" aria-labelledby="t-ind-auto"><div>
+              <div class="ind-texto">
+                <p>Na indústria automotiva, o ar limpo influencia o acabamento das peças e a saúde de quem trabalha na linha. Em cabines de pintura, uma partícula sobre a superfície gera retrabalho, e a névoa de tinta precisa ser retida antes de seguir pelos dutos. As mantas de fibra de vidro e de kraft são indicadas para essa retenção, enquanto as mantas sintéticas e os filtros planos fazem a pré-filtragem do ar. Em áreas de montagem e usinagem, filtros grossos e finos protegem equipamentos e melhoram o ambiente. A YVYTU também desenvolve elementos coalescentes e projetos especiais para cada processo.</p>
+                <button class="more" type="button" data-open="contato">Fale conosco<span class="sr"> sobre a indústria automotiva</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         FRASE DO YVY
+         CLIENTES NO BRASIL + YVY
          =================================================================== -->
-    <section class="section section-top-0" data-spy="sobre">
-      <div class="wrap quote">
-        <figure class="frame quote-photo" data-reveal="left">
-          <img src="img/yvy.jpg" width="560" height="628" loading="lazy" alt="Yvy, mascote da YVYTU, com uniforme azul.">
-        </figure>
-        <div data-reveal="right">
-          <svg class="quote-mark" aria-hidden="true"><use href="#i-quote"/></svg>
-          <blockquote>É qualidade que você sente e o ar que você respira agradece!</blockquote>
-          <p class="quote-by"><strong>Yvy</strong>Mascote da YVYTU</p>
+    <section class="section rede" data-spy="sobre" aria-labelledby="h-rede">
+      <span class="rede-fundo" aria-hidden="true">Brasil</span>
+      <div class="wrap rede-grid">
+        <div class="rede-texto" data-reveal="left">
+          <h2 id="h-rede">Nossos clientes em todo o Brasil</h2>
+          <p>Fabricamos em São José dos Pinhais, no Paraná, e atendemos clientes em todo o Brasil.</p>
           <button class="btn" type="button" data-open="contato">Fale conosco</button>
         </div>
+
+        <div class="rede-mapa" data-reveal="right">
+          <img src="img/mapa-brasil.webp" width="680" height="456" loading="lazy" alt="Mapa do Brasil com marcadores em vários estados, de Santa Catarina até o Norte e o Nordeste.">
+          <!-- um <li> por marcador: --x e --y são a posição da ponta no mapa -->
+          <ul class="pins" aria-hidden="true">
+            <!-- Amazonas -->
+            <li class="pin" style="--x:24.9%; --y:23.7%"><svg><use href="#i-pin"/></svg></li>
+            <!-- Pará -->
+            <li class="pin" style="--x:49.9%; --y:27.0%"><svg><use href="#i-pin"/></svg></li>
+            <!-- Ceará -->
+            <li class="pin" style="--x:80.3%; --y:27.6%"><svg><use href="#i-pin"/></svg></li>
+            <!-- Pernambuco -->
+            <li class="pin" style="--x:85.6%; --y:32.7%"><svg><use href="#i-pin"/></svg></li>
+            <!-- Bahia -->
+            <li class="pin" style="--x:74.9%; --y:43.0%"><svg><use href="#i-pin"/></svg></li>
+            <!-- Mato Grosso -->
+            <li class="pin" style="--x:44.0%; --y:45.2%"><svg><use href="#i-pin"/></svg></li>
+            <!-- Goiás -->
+            <li class="pin" style="--x:59.1%; --y:51.1%"><svg><use href="#i-pin"/></svg></li>
+            <!-- Minas Gerais -->
+            <li class="pin" style="--x:72.6%; --y:56.1%"><svg><use href="#i-pin"/></svg></li>
+            <!-- São Paulo -->
+            <li class="pin" style="--x:56.2%; --y:62.1%"><svg><use href="#i-pin"/></svg></li>
+            <li class="pin" style="--x:62.1%; --y:61.8%"><svg><use href="#i-pin"/></svg></li>
+            <li class="pin" style="--x:59.4%; --y:63.2%"><svg><use href="#i-pin"/></svg></li>
+            <!-- Rio de Janeiro -->
+            <li class="pin" style="--x:74.1%; --y:63.8%"><svg><use href="#i-pin"/></svg></li>
+            <!-- São Paulo -->
+            <li class="pin" style="--x:65.3%; --y:66.2%"><svg><use href="#i-pin"/></svg></li>
+            <li class="pin" style="--x:62.4%; --y:66.6%"><svg><use href="#i-pin"/></svg></li>
+            <!-- Paraná -->
+            <li class="pin" style="--x:59.9%; --y:70.4%"><svg><use href="#i-pin"/></svg></li>
+            <!-- Santa Catarina -->
+            <li class="pin" style="--x:59.7%; --y:75.7%"><svg><use href="#i-pin"/></svg></li>
+          </ul>
+        </div>
+
+        <figure class="rede-yvy" data-reveal="up">
+          <img src="img/yvy.jpg" width="560" height="628" loading="lazy" alt="Yvy, mascote da YVYTU, com uniforme azul.">
+          <figcaption>
+            <blockquote>É qualidade que você sente e o ar que você respira agradece!</blockquote>
+            <p><strong>Yvy</strong>, mascote da YVYTU</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FALE CONOSCO (formulário: abre o WhatsApp com a mensagem pronta)
+         =================================================================== -->
+    <section class="section fale" id="fale-conosco" data-spy="sobre" aria-labelledby="h-fale">
+      <div class="wrap fale-grid">
+        <div data-reveal="left">
+          <h2 id="h-fale">Fale conosco</h2>
+          <p>Diga qual filtro ou ambiente você precisa atender.</p>
+          <ul class="contact-list">
+            <li><a href="tel:+554132837038"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><strong>(41) 3283-7038</strong>Telefone</span></a></li>
+            <li><a href="https://wa.me/5541991918176?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20filtros%20YVYTU." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span><strong>(41) 99191-8176</strong>WhatsApp</span></a></li>
+            <li><p><svg aria-hidden="true"><use href="#i-pin"/></svg><span><strong>São José dos Pinhais</strong>Paraná, Brasil</span></p></li>
+          </ul>
+        </div>
+
+        <form class="form-card" data-contact-form data-reveal="right">
+          <div class="field">
+            <label for="fc-nome">Nome</label>
+            <input id="fc-nome" name="nome" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="fc-empresa">Empresa <span>(opcional)</span></label>
+            <input id="fc-empresa" name="empresa" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="fc-email">E-mail <span>(opcional)</span></label>
+            <input id="fc-email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="fc-telefone">Telefone <span>(opcional)</span></label>
+            <input id="fc-telefone" name="telefone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field field-full">
+            <label for="fc-interesse">Linha de interesse</label>
+            <select id="fc-interesse" name="interesse">
+              <option value="">Não sei ainda</option>
+              <option>Mantas</option>
+              <option>Filtros grossos</option>
+              <option>Filtros finos</option>
+              <option>Filtros absolutos</option>
+              <option>Complementos</option>
+              <option>Projetos especiais</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="fc-mensagem">Mensagem</label>
+            <textarea id="fc-mensagem" name="mensagem" rows="3" required></textarea>
+          </div>
+          <div class="form-send field-full">
+            <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+            <p role="status" data-contact-status>O WhatsApp abre com a mensagem pronta para você confirmar o envio.</p>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -760,6 +878,16 @@
           <li style="--i:4"><button type="button" data-ver-linha="ms"><img src="img/linhas/ms.jpg" width="200" height="200" loading="lazy" alt=""><strong>Manta sintética</strong><span>Linha MS</span></button></li>
         </ul>
       </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="dlg-politica" aria-labelledby="h-politica" data-lenis-prevent>
+    <div class="dlg-body">
+      <button class="dlg-close" type="button" data-close><span>Fechar</span><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      <h2 id="h-politica">Política de Qualidade</h2>
+      <img class="politica-img" src="img/politica-qualidade.jpg" width="1240" height="1718" loading="lazy"
+           alt="Política de Qualidade YVYTU, ISO 9001: ser referência nacional na fabricação de elementos filtrantes para ar ambiental; fabricar e comercializar filtros que atendam às necessidades e satisfação dos clientes; implementar e aprimorar novos processos e produtos, em parceria com clientes, fornecedores e colaboradores, com foco na melhoria contínua e no melhor aproveitamento dos recursos; primar pelo respeito à legislação, às normas vigentes, aos requisitos aplicáveis, à sociedade e ao meio ambiente. Assinada pela alta direção. Revisão 01, de 25/11/2019.">
+      <p><a class="more" href="img/politica-qualidade.jpg" target="_blank" rel="noopener">Abrir em tamanho completo<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
   </dialog>
 

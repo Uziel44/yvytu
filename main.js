@@ -155,8 +155,10 @@
   let troca = 0;
 
   function trocarImagem(gatilho) {
-    const { img, alt, caption } = gatilho.dataset;
+    const { img, alt, caption, page } = gatilho.dataset;
     if (!img || !imagemGaleria) return;
+    const linkGaleria = $("[data-gallery-link]");
+    if (linkGaleria && page) linkGaleria.href = page;
     clearTimeout(troca);
     if (imagemGaleria.getAttribute("src") === img) {
       imagemGaleria.classList.remove("is-swapping");
@@ -384,7 +386,7 @@
     botao.addEventListener("click", () => irParaLinha(chave, li));
   });
 
-  $$(".industries h3").forEach((h) => {
+  $$(".ind-acc h3").forEach((h) => {
     indice.push({ titulo: h.textContent, texto: "Indústria atendida pela YVYTU", grupo: "Indústrias", destino: "#industrias" });
   });
 
@@ -478,6 +480,42 @@
     // sem isto, o Enter "clica" de novo no botão que recebe o foco ao fechar
     e.preventDefault();
     $("button", resultados)?.click();
+  });
+
+  // campo de busca da capa: abre a pesquisa com o que foi escrito
+  const buscaCapa = $("[data-hero-search]");
+  buscaCapa?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const consulta = $("input", buscaCapa).value;
+    abrirDialogo("busca");
+    campo.value = consulta;
+    buscar(consulta);
+    campo.focus();
+  });
+
+  /* ------------------------------------------------- formulário de contato */
+  // site estático, sem servidor: monta a mensagem e abre o WhatsApp para a pessoa confirmar
+  const formContato = $("[data-contact-form]");
+  formContato?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    $$("[required]", formContato).forEach((c) => (c.value = c.value.trim()));
+    if (!formContato.reportValidity()) return;
+
+    const dados = new FormData(formContato);
+    const linhas = ["Olá! Entro em contato pelo site da YVYTU.", ""];
+    [["nome", "Nome"], ["empresa", "Empresa"], ["email", "E-mail"], ["telefone", "Telefone"], ["interesse", "Linha de interesse"]]
+      .forEach(([nome, rotulo]) => {
+        const valor = String(dados.get(nome) || "").trim();
+        if (valor) linhas.push(`${rotulo}: ${valor}`);
+      });
+    linhas.push("", String(dados.get("mensagem")));
+
+    const url = `https://wa.me/5541991918176?text=${encodeURIComponent(linhas.join("\n"))}`;
+    window.open(url, "_blank", "noopener");
+
+    const aviso = $("[data-contact-status]", formContato);
+    const link = Object.assign(document.createElement("a"), { href: url, target: "_blank", rel: "noopener", textContent: "abra por aqui" });
+    aviso.replaceChildren("Falta só enviar a mensagem no WhatsApp. Se ele não abriu, ", link, ".");
   });
 
   /* -------------------------------------------------------------- cliques */
