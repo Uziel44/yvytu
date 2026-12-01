@@ -9,6 +9,8 @@
   window.yvytuPronto = true;
 
   const html = document.documentElement;
+  // caminho até a página inicial (vazio quando já estamos nela)
+  const casa = document.body.dataset.home || "";
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -281,19 +283,38 @@
     grossos: "grosso pre-filtro",
     finos: "fino",
     absolutos: "absoluto hepa",
+    especiais: "especial",
     complementos: "complemento caixa acessorio",
   };
 
-  $$("[data-catalog] .acc-item").forEach((item) => {
+  // famílias: acordeão do catálogo na página inicial ou lista de linhas das páginas de categoria
+  const familias = $$("[data-catalog] .acc-item, [data-familia]").map((item) => {
     const gatilho = $(".acc-trigger", item);
-    const familia = gatilho.firstChild.textContent.trim();
+    return {
+      item,
+      chave: gatilho ? gatilho.dataset.key : item.dataset.key,
+      nome: gatilho ? gatilho.firstChild.textContent.trim() : item.dataset.familia,
+    };
+  });
+
+  // páginas internas: cada categoria tem a sua página (todas na mesma pasta)
+  const CATEGORIAS = [
+    ["Mantas", "mantas.html", "manta rolo kraft vidro sintetica mkt mv ms"],
+    ["Filtros grossos", "filtros-grossos.html", "grosso pre-filtro plano plissado multibolsa gaiola lg lc zc bg jg"],
+    ["Filtros finos", "filtros-finos.html", "fino multibolsa plissado miniplissado diedro bg pgf rgf yp"],
+    ["Filtros absolutos", "filtros-absolutos.html", "absoluto hepa plissado miniplissado monobloco pgh rgh ygh ke"],
+    ["Filtros especiais", "filtros-especiais.html", "especial cartucho coalescente projeto"],
+    ["Complementos", "complementos.html", "complemento carvao ativado caixa duto terminal caixilho cp"],
+  ];
+
+  familias.forEach(({ item, chave, nome }) => {
     $$(".lines li", item).forEach((li) => {
       indice.push({
         titulo: $("strong", li).textContent,
         texto: $("span", li).textContent,
-        grupo: familia,
-        extra: extras[gatilho.dataset.key],
-        linha: gatilho.dataset.key,
+        grupo: nome,
+        extra: extras[chave],
+        linha: chave,
         item: li,
       });
     });
@@ -331,25 +352,34 @@
     }, reduzido ? 0 : 520);
   }
 
-  $$("[data-catalog] .acc-item").forEach((item, i) => {
-    const gatilho = $(".acc-trigger", item);
+  function sugerirCategoria(nome, total, aoClicar) {
     const li = document.createElement("li");
-    li.style.setProperty("--i", i);
+    li.style.setProperty("--i", $("[data-search-cats]").children.length);
     const botao = document.createElement("button");
     botao.type = "button";
-    botao.dataset.verCategoria = gatilho.dataset.key;
-    const total = document.createElement("span");
-    total.textContent = $$(".lines li", item).length;
-    botao.append(gatilho.firstChild.textContent.trim(), total);
-    botao.addEventListener("click", () => irParaCategoria(gatilho.dataset.key));
+    botao.append(nome);
+    if (total) {
+      const numero = document.createElement("span");
+      numero.textContent = total;
+      botao.append(numero);
+    }
+    botao.addEventListener("click", aoClicar);
     li.append(botao);
     $("[data-search-cats]").append(li);
-  });
+  }
+
+  if (casa) {
+    CATEGORIAS.forEach(([nome, pagina]) => sugerirCategoria(nome, 0, () => (window.location.href = pagina)));
+  } else {
+    familias.forEach(({ item, chave, nome }) =>
+      sugerirCategoria(nome, $$(".lines li", item).length, () => irParaCategoria(chave)),
+    );
+  }
 
   $$("[data-ver-linha]").forEach((botao) => {
-    const li = $(`[data-catalog] img[src="img/linhas/${botao.dataset.verLinha}.jpg"]`)?.closest("li");
+    const li = $(`.lines img[src$="img/linhas/${botao.dataset.verLinha}.jpg"]`)?.closest("li");
     if (!li) return;
-    const chave = $(".acc-trigger", li.closest(".acc-item")).dataset.key;
+    const { chave } = familias.find((f) => f.item.contains(li));
     botao.addEventListener("click", () => irParaLinha(chave, li));
   });
 
@@ -365,6 +395,29 @@
       janela: $("[data-open]", card).dataset.open,
     });
   });
+
+  // uma ficha por filtro (título, página, categoria)
+  const FICHAS = [
+    ["Filtro plano descartável LC", "filtros-grossos-lc.html", "Filtros grossos"],
+    ["Filtro plissado ZC", "filtros-grossos-zc.html", "Filtros grossos"],
+    ["Filtro multibolsa BGS", "filtros-grossos-multibolsa.html", "Filtros grossos"],
+    ["Filtro multibolsa BGS", "filtros-finos-multibolsa.html", "Filtros finos"],
+    ["Filtro fino plano RG", "filtros-finos-rg.html", "Filtros finos"],
+    ["Filtro fino em cunha Y", "filtros-finos-y.html", "Filtros finos"],
+    ["Filtro fino com separadores de alumínio", "filtros-finos-separador-aluminio.html", "Filtros finos"],
+    ["Filtro plano absoluto RG", "filtros-absolutos-rg.html", "Filtros absolutos"],
+    ["Filtro absoluto em cunha Y", "filtros-absolutos-y.html", "Filtros absolutos"],
+    ["Filtro absoluto com separadores de alumínio", "filtros-absolutos-separador-aluminio.html", "Filtros absolutos"],
+  ];
+
+  if (casa) {
+    FICHAS.forEach(([titulo, url, grupo]) => {
+      indice.push({ titulo, texto: "Ficha do produto", grupo, url });
+    });
+    CATEGORIAS.forEach(([titulo, url, extra]) => {
+      indice.push({ titulo, texto: "Ver a página da categoria", grupo: "Produtos", extra, url });
+    });
+  }
 
   indice.push(
     { titulo: "Filtros multibolsas", texto: "Classes G3 a F9, de 3 a 8 ou mais sacolas", grupo: "Multibolsas", extra: "bolsa sacola g3 g4 f5 f6 f7 f8 f9", destino: "#destaque" },
@@ -404,11 +457,14 @@
         botao.append(el);
       }
       botao.addEventListener("click", () => {
+        if (item.url) return (window.location.href = item.url);
         if (item.linha) return irParaLinha(item.linha, item.item);
         fecharDialogos();
         liberarRolagem();
         if (item.janela) return abrirDialogo(item.janela);
-        rolarPara($(item.destino));
+        const alvo = $(item.destino);
+        if (alvo) rolarPara(alvo);
+        else window.location.href = casa + item.destino;
       });
       li.append(botao);
       resultados.append(li);
@@ -545,7 +601,7 @@
 
   // telefone: os passos viram um carrossel (CSS); os pontos acompanham e levam a cada um
   const carrossel = $(".steps");
-  const cartoes = $$(":scope > li", carrossel);
+  const cartoes = carrossel ? $$(":scope > li", carrossel) : [];
   const pontos = $$("[data-steps-dots] button");
 
   // distância entre o centro de um cartão e o centro do carrossel
@@ -566,7 +622,7 @@
     pontos.forEach((p, i) => p.setAttribute("aria-current", i === atual ? "step" : "false"));
   }
 
-  carrossel.addEventListener("scroll", () => requestAnimationFrame(marcarPonto), { passive: true });
+  carrossel?.addEventListener("scroll", () => requestAnimationFrame(marcarPonto), { passive: true });
   pontos.forEach((ponto, i) =>
     ponto.addEventListener("click", () => {
       carrossel.scrollBy({ left: desvioDoCentro(cartoes[i]), behavior: reduzido ? "auto" : "smooth" });
@@ -593,27 +649,70 @@
     $$(".step").forEach((cartao) => verPassos.observe(cartao));
   }
 
+  /* ------------------------------------ menu lateral das páginas de produtos */
+  const lateral = $(".side");
+  if (lateral) {
+    let abrirDepois = 0;
+    let fecharDepois = 0;
+    const fecharEspiados = () => $$("li.is-peek", lateral).forEach((li) => li.classList.remove("is-peek"));
+
+    function espiar(li) {
+      // fecha só o que está abaixo da linha apontada: assim ela não sai do lugar
+      $$("li.is-peek", lateral).forEach((outro) => {
+        if (li.compareDocumentPosition(outro) & Node.DOCUMENT_POSITION_FOLLOWING) outro.classList.remove("is-peek");
+      });
+      if ($(":scope > ul", li)) li.classList.add("is-peek");
+    }
+
+    if (temMouse) {
+      $$("li > a", lateral).forEach((link) => {
+        link.addEventListener("mouseenter", () => {
+          clearTimeout(abrirDepois);
+          // pequena espera: passar de raspão não abre nada
+          abrirDepois = setTimeout(() => espiar(link.parentElement), 120);
+        });
+        link.addEventListener("mouseleave", () => clearTimeout(abrirDepois));
+      });
+      lateral.addEventListener("mouseenter", () => clearTimeout(fecharDepois));
+      lateral.addEventListener("mouseleave", () => {
+        clearTimeout(abrirDepois);
+        fecharDepois = setTimeout(fecharEspiados, 300);
+      });
+    }
+
+    lateral.addEventListener("focusin", (e) => {
+      if (e.target.matches("li > a:focus-visible")) espiar(e.target.parentElement);
+    });
+    lateral.addEventListener("focusout", (e) => {
+      if (!lateral.contains(e.relatedTarget)) fecharEspiados();
+    });
+  }
+
   if (!animar) return;
 
   /* ---------------------------------------------- linha dos passos */
-  gsap.fromTo(
-    "[data-steps-fill]",
-    { scaleX: 0 },
-    {
-      scaleX: 1,
-      ease: "none",
-      scrollTrigger: { trigger: ".steps-wrap", start: "top 85%", end: "top 30%", scrub: 0.6 },
-    },
-  );
+  if ($(".steps-wrap")) {
+    gsap.fromTo(
+      "[data-steps-fill]",
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: { trigger: ".steps-wrap", start: "top 85%", end: "top 30%", scrub: 0.6 },
+      },
+    );
+  }
 
   /* ---------------------------------------------------- entrada do hero */
   const imagemHero = $("[data-hero-image]");
 
-  gsap
-    .timeline({ defaults: { ease: "power3.out" } })
-    .fromTo(imagemHero, { scale: 1.16 }, { scale: 1.05, duration: 2.2 }, 0)
-    .fromTo("[data-hero-card]", { y: 56, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, 0.15)
-    .fromTo("[data-hero-item]", { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.12 }, 0.35);
+  if (imagemHero) {
+    gsap
+      .timeline({ defaults: { ease: "power3.out" } })
+      .fromTo(imagemHero, { scale: 1.16 }, { scale: 1.05, duration: 2.2 }, 0)
+      .fromTo("[data-hero-card]", { y: 56, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, 0.15)
+      .fromTo("[data-hero-item]", { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.12 }, 0.35);
+  }
 
   /* --------------------------------------------------- revelar ao rolar */
   const DE = {
@@ -690,15 +789,17 @@
 
   /* ------------------------------------------------------------- parallax */
   gsap.matchMedia().add("(min-width: 1024px)", () => {
-    gsap.fromTo(
-      imagemHero,
-      { yPercent: 0 },
-      {
-        yPercent: 9,
-        ease: "none",
-        scrollTrigger: { trigger: "[data-hero]", start: "top top", end: "bottom top", scrub: true },
-      },
-    );
+    if (imagemHero) {
+      gsap.fromTo(
+        imagemHero,
+        { yPercent: 0 },
+        {
+          yPercent: 9,
+          ease: "none",
+          scrollTrigger: { trigger: "[data-hero]", start: "top top", end: "bottom top", scrub: true },
+        },
+      );
+    }
 
     $$("[data-parallax]").forEach((el) => {
       const força = Number(el.dataset.parallax);
