@@ -37,7 +37,8 @@
   if (lenis && animar) lenis.on("scroll", ScrollTrigger.update);
 
   const header = $("[data-header]");
-  const alturaTopo = () => (window.innerWidth <= 640 ? 64 : 72);
+  // menu (já encolhido) mais a barra de categorias, que fica presa embaixo dele
+  const alturaTopo = () => (window.innerWidth <= 640 ? 64 : 72) + ($(".trio")?.offsetHeight || 0);
 
   function rolarPara(alvo) {
     let destino = 0;
@@ -183,7 +184,7 @@
   function segurarTitulo(gatilho) {
     const fim = performance.now() + 700;
     const passo = () => {
-      const limite = $(".header").getBoundingClientRect().bottom + 12;
+      const limite = ($(".trio") || $(".header")).getBoundingClientRect().bottom + 12;
       const falta = gatilho.getBoundingClientRect().top - limite;
       if (falta < -1) {
         const y = window.scrollY + falta;
@@ -654,37 +655,80 @@
   if (lateral) {
     let abrirDepois = 0;
     let fecharDepois = 0;
-    const fecharEspiados = () => $$("li.is-peek", lateral).forEach((li) => li.classList.remove("is-peek"));
+    let pendente = null;
+    let ancora = null; // onde estava o cursor na última troca
+    let cursor = { x: 0, y: 0 };
 
-    function espiar(li) {
-      // fecha só o que está abaixo da linha apontada: assim ela não sai do lugar
-      $$("li.is-peek", lateral).forEach((outro) => {
-        if (li.compareDocumentPosition(outro) & Node.DOCUMENT_POSITION_FOLLOWING) outro.classList.remove("is-peek");
-      });
-      if ($(":scope > ul", li)) li.classList.add("is-peek");
+    function restaurar() {
+      clearTimeout(abrirDepois);
+      pendente = ancora = null;
+      lateral.style.minHeight = "";
+      lateral.classList.remove("is-peeking");
+      $$("li.is-peek", lateral).forEach((li) => li.classList.remove("is-peek"));
     }
 
+    // abre só um caminho: o item apontado, os seus pais e, dentro dele, a página atual
+    function espiar(li) {
+      // o menu não encolhe enquanto está em uso: o cursor não fica "do lado de fora"
+      lateral.style.minHeight = `${Math.max(parseFloat(lateral.style.minHeight) || 0, lateral.offsetHeight)}px`;
+      $$("li.is-peek", lateral).forEach((outro) => outro.classList.remove("is-peek"));
+      for (let e = li; e !== lateral; e = e.parentElement) if (e.tagName === "LI") e.classList.add("is-peek");
+      $$("li.is-open", li).forEach((dentro) => dentro.classList.add("is-peek"));
+      lateral.classList.add("is-peeking");
+    }
+
+    const grupo = (alvo) => {
+      const li = alvo.closest("li > a")?.parentElement;
+      return li && $(":scope > ul", li) ? li : null;
+    };
+
+    // há uma lista aberta acima? então abrir este grupo vai fazê-lo subir
+    const vaiSubir = (li) =>
+      $$("li", lateral).some(
+        (outro) =>
+          !outro.contains(li) &&
+          !li.contains(outro) &&
+          outro.compareDocumentPosition(li) & Node.DOCUMENT_POSITION_FOLLOWING &&
+          $(":scope > ul", outro)?.offsetHeight > 0,
+      );
+
     if (temMouse) {
-      $$("li > a", lateral).forEach((link) => {
-        link.addEventListener("mouseenter", () => {
-          clearTimeout(abrirDepois);
-          // pequena espera: passar de raspão não abre nada
-          abrirDepois = setTimeout(() => espiar(link.parentElement), 120);
-        });
-        link.addEventListener("mouseleave", () => clearTimeout(abrirDepois));
+      lateral.addEventListener("mousemove", (e) => {
+        cursor = { x: e.clientX, y: e.clientY };
+        // depois de uma troca o menu encolhe sob o cursor: só voltamos a trocar quando
+        // a pessoa entra no grupo aberto ou se afasta de verdade
+        if (ancora) {
+          const longe = Math.hypot(cursor.x - ancora.x, cursor.y - ancora.y) > 48;
+          if (!longe && !ancora.li.contains(e.target)) return;
+          ancora = null;
+        }
+        const li = grupo(e.target);
+        if (li === pendente) return;
+        clearTimeout(abrirDepois);
+        pendente = li;
+        if (!li) return;
+        // pequena espera: passar de raspão não abre nada. Se o item vai subir, espera
+        // um pouco mais, para dar tempo de clicar nele
+        abrirDepois = setTimeout(() => {
+          pendente = null;
+          espiar(li);
+          ancora = { li, ...cursor };
+        }, vaiSubir(li) ? 350 : 150);
       });
       lateral.addEventListener("mouseenter", () => clearTimeout(fecharDepois));
       lateral.addEventListener("mouseleave", () => {
         clearTimeout(abrirDepois);
-        fecharDepois = setTimeout(fecharEspiados, 300);
+        pendente = null;
+        fecharDepois = setTimeout(restaurar, 300);
       });
     }
 
     lateral.addEventListener("focusin", (e) => {
-      if (e.target.matches("li > a:focus-visible")) espiar(e.target.parentElement);
+      const li = e.target.matches(":focus-visible") && grupo(e.target);
+      if (li) espiar(li);
     });
     lateral.addEventListener("focusout", (e) => {
-      if (!lateral.contains(e.relatedTarget)) fecharEspiados();
+      if (!lateral.contains(e.relatedTarget)) restaurar();
     });
   }
 

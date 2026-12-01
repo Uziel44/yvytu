@@ -743,7 +743,7 @@ h2 { font-size: clamp(2.125rem, 4vw, 3.5rem); margin-bottom: 40px; }
 }
 .gallery {
   position: sticky;
-  top: calc(var(--header-h) + 16px);
+  top: calc(var(--header-h) + var(--barra-h, 0px) + 16px);
   overflow: hidden;
   border-radius: var(--raio);
   background: var(--branco);
@@ -1507,8 +1507,28 @@ dialog::backdrop { background: rgb(5 28 72 / 0.5); backdrop-filter: blur(3px); }
 .banner { height: clamp(200px, 28vw, 380px); overflow: hidden; background: var(--tint); }
 .banner img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 66%; }
 
-/* barra fixa com as três categorias, abaixo do banner (como em fcr.it) */
-.trio { padding-top: 16px; }
+/* barra com as três categorias (como em fcr.it): fica sempre à vista, presa sob o menu */
+:root { --barra-h: 52px; }
+.trio {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 35; /* abaixo do menu e do véu do mega menu */
+  padding-block: 4px;
+  background: var(--branco);
+  box-shadow: 0 10px 20px -14px rgb(10 16 32 / 0.3);
+  transition: top 0.35s var(--ease);
+}
+/* ao rolar o menu encolhe para 72px, e a barra acompanha */
+.header[data-scrolled="true"] ~ .trio { top: 72px; }
+@media (max-width: 640px), (orientation: landscape) and (max-height: 500px) {
+  .header[data-scrolled="true"] ~ .trio { top: var(--header-h); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --barra-h: 44px; }
+  .trio a { min-height: 36px; }
+}
+/* âncoras e rolagem param abaixo do menu e da barra */
+html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
 .trio ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .trio-mantas { --cor: var(--azul-vivo); }
 .trio-filtros { --cor: var(--marinho); }
@@ -1540,6 +1560,11 @@ dialog::backdrop { background: rgb(5 28 72 / 0.5); backdrop-filter: blur(3px); }
   transition: height 0.25s var(--ease);
 }
 .trio a:hover::after, .trio a[aria-current]::after { height: 8px; }
+/* na página inicial a barra fica entre o menu e a capa */
+.trio + main > .hero { padding-top: 16px; }
+@media (min-width: 900px) and (min-height: 501px) {
+  .trio + main > .hero .hero-frame { height: clamp(480px, calc(100svh - var(--header-h) - var(--barra-h) - 60px), 740px); }
+}
 
 .catalogo {
   display: grid;
@@ -1552,27 +1577,33 @@ dialog::backdrop { background: rgb(5 28 72 / 0.5); backdrop-filter: blur(3px); }
 /* menu lateral hierárquico */
 .side a { display: block; color: var(--tinta); text-decoration: none; text-underline-offset: 4px; }
 .side a:hover { color: var(--azul); text-decoration: underline; }
-.side .side-title { padding-bottom: 20px; font-weight: 700; }
-.side > ul > li { padding-block: 10px; border-top: 1px solid var(--linha); }
+.side .side-title { padding-bottom: 12px; font-weight: 700; }
+.side > ul > li { padding-block: 6px; border-top: 1px solid var(--linha); }
 .side > ul > li > a { padding-block: 4px; font-weight: 600; }
 .side ul ul { padding-left: 16px; }
-.side ul ul a { padding-block: 3px; color: var(--texto-suave); font-size: 0.9375rem; }
+.side ul ul a { padding-block: 2px; color: var(--texto-suave); font-size: 0.9375rem; line-height: 1.5; }
 
 .side a[aria-current="page"] { color: var(--azul); text-decoration: underline; }
 
 /* linhas de cada tipo de filtro */
 .line-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; padding: 0; }
-.line-tags li {
+.line-tags li { display: flex; }
+.line-tags a {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 40px;
   padding: 5px 12px 5px 5px;
   border: 1px solid var(--linha);
   border-radius: var(--raio);
   color: var(--tinta);
   font-size: 0.875rem;
   font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.25s, background-color 0.25s, translate 0.3s var(--ease);
 }
+.line-tags a:hover { translate: 0 -2px; border-color: var(--azul); background: var(--tint); }
+@media (pointer: coarse) { .line-tags a { min-height: 44px; } }
 .line-tags b {
   display: grid;
   place-items: center;
@@ -1737,8 +1768,11 @@ dialog::backdrop { background: rgb(5 28 72 / 0.5); backdrop-filter: blur(3px); }
 @media (min-width: 900px) {
   .side li:has(> ul) { display: grid; grid-template-rows: auto 0fr; transition: grid-template-rows 0.35s var(--ease); }
   .side li > ul { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s 0.35s; }
-  .side li:is(.is-open, .is-expanded, .is-peek):has(> ul) { grid-template-rows: auto 1fr; }
-  .side li:is(.is-open, .is-expanded, .is-peek) > ul { visibility: visible; transition-delay: 0s; }
+  /* ao apontar, só o caminho apontado fica aberto; ao sair, volta o da página */
+  .side:not(.is-peeking) li:is(.is-open, .is-expanded):has(> ul),
+  .side li.is-peek:has(> ul) { grid-template-rows: auto 1fr; }
+  .side:not(.is-peeking) li:is(.is-open, .is-expanded) > ul,
+  .side li.is-peek > ul { visibility: visible; transition-delay: 0s; }
 }
 
 /* cartão de produto que tem ficha: o cartão inteiro é clicável */
@@ -1789,12 +1823,7 @@ dialog::backdrop { background: rgb(5 28 72 / 0.5); backdrop-filter: blur(3px); }
 
 /* o menu lateral acompanha a rolagem quando há altura para ele inteiro */
 @media (min-width: 900px) and (min-height: 700px) {
-  .side {
-    position: sticky;
-    top: calc(var(--header-h) + 16px);
-    max-height: calc(100vh - var(--header-h) - 32px);
-    overflow-y: auto;
-  }
+  .side { position: sticky; top: calc(var(--header-h) + var(--barra-h, 0px) + 16px); }
 }
 
 @media (max-width: 1100px) {
