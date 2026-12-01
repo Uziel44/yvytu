@@ -755,16 +755,18 @@ h2 { font-size: clamp(2.125rem, 4vw, 3.5rem); margin-bottom: 40px; }
   #sobre .kicker { margin-bottom: 4px; font-size: 0.9375rem; }
 }
 
-/* indústrias em acordeão vertical */
-#industrias h2 { margin-bottom: 24px; }
-.ind-acc { display: grid; gap: 8px; }
+/* indústrias em acordeão vertical, compacto */
+#industrias { padding-block: 24px; }
+#industrias h2 { margin-bottom: 12px; font-size: clamp(1.25rem, 2vw, 1.75rem); }
+.ind-acc { display: grid; gap: 4px; }
 .ind-acc .acc-item { overflow: hidden; border-radius: var(--raio); background: var(--branco); }
-.ind-acc .acc-trigger { gap: 16px; min-height: 56px; padding: 10px 20px; font-size: 1.125rem; }
-.ind-acc .acc-trigger .ind-icon { width: 36px; height: 36px; margin: 0; padding: 7px; border-radius: 8px; background: var(--azul); color: var(--branco); transform: none; }
+.ind-acc .acc-trigger { gap: 12px; min-height: 44px; padding: 6px 16px; font-size: 0.9375rem; }
+.ind-acc .acc-trigger .ind-icon { width: 28px; height: 28px; margin: 0; padding: 5px; border-radius: 6px; background: var(--azul); color: var(--branco); transform: none; }
 .ind-acc .ind-seta { margin-left: auto; }
-.ind-texto { padding: 0 20px 18px 72px; }
-.ind-texto p { max-width: 80ch; margin-bottom: 8px; }
-@media (max-width: 640px) { .ind-texto { padding-inline: 20px; } .ind-texto p { font-size: 0.9375rem; } }
+.ind-texto { padding: 0 16px 10px 56px; }
+.ind-texto p { max-width: 110ch; margin-bottom: 4px; font-size: 0.875rem; line-height: 1.55; }
+.ind-texto .more { font-size: 0.875rem; }
+@media (max-width: 640px) { .ind-texto { padding-inline: 16px; } }
 
 /* buscador no alto da capa */
 .hero-search {
@@ -801,6 +803,20 @@ h2 { font-size: clamp(2.125rem, 4vw, 3.5rem); margin-bottom: 40px; }
 /* cartão Produtos: inteiro clicável */
 .card:has(> .more-all) { position: relative; }
 .more-all::after { content: ""; position: absolute; inset: 0; }
+
+/* Produtos compacto */
+#produtos { padding-block: 20px 24px; }
+#produtos .duo { gap: 16px; }
+#produtos .card { padding: 16px; }
+#produtos .card-media { aspect-ratio: auto; height: clamp(150px, 26vh, 220px); }
+#produtos .card-media img { padding: 8px; }
+#produtos .card h3 { margin: 12px 0 4px; font-size: 1.125rem; }
+#produtos .card p { margin-bottom: 8px; font-size: 0.875rem; line-height: 1.5; }
+#produtos .card .more { font-size: 0.875rem; }
+#produtos .minis { gap: 8px; }
+#produtos .card.mini { padding: 10px 16px; }
+#produtos .card.mini h3 { margin: 0 0 2px; }
+#produtos .card.mini p { margin: 0; }
 
 /* Nossas linhas compacto: cabe numa tela; cada item leva à sua página */
 .gallery-link { display: block; width: 100%; height: 100%; min-height: 0; }
@@ -1100,6 +1116,35 @@ h2 { font-size: clamp(2.125rem, 4vw, 3.5rem); margin-bottom: 40px; }
   .form-card { grid-template-columns: minmax(0, 1fr); padding: 16px; }
   .form-send .btn { width: 100%; }
   .form-send p { flex-basis: 100%; }
+}
+
+/* ---------- Conheça melhor + rodapé na mesma tela (só na home) ---------- */
+#saiba { padding-block: 20px 32px; }
+#saiba h2 { margin-bottom: 12px; font-size: clamp(1.25rem, 2vw, 1.75rem); }
+#saiba .news { gap: 16px; }
+#saiba .card { padding: 12px; }
+#saiba .card-photo { position: relative; aspect-ratio: auto; height: clamp(90px, 18vh, 200px); }
+#saiba .card-photo img { position: absolute; inset: 0; }
+#saiba .card h3 { margin: 10px 0 4px; font-size: 1rem; }
+#saiba .card p { margin-bottom: 6px; font-size: 0.8125rem; line-height: 1.45; }
+#saiba .card .more { font-size: 0.875rem; }
+/* cartões deitados: foto à esquerda, texto à direita */
+@media (min-width: 1100px), (max-width: 640px) {
+  #saiba .card { display: grid; grid-template-columns: minmax(96px, 38%) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 14px; }
+  #saiba .card-photo { grid-row: 1 / -1; height: 100%; min-height: 112px; }
+  #saiba .card h3 { margin-top: 0; }
+  #saiba .card .more { align-self: end; justify-self: start; margin: 0; }
+}
+
+main:has(> #saiba) ~ .footer { padding: 28px 0 12px; font-size: 0.8125rem; line-height: 1.5; }
+main:has(> #saiba) ~ .footer .footer-cols { gap: 24px; }
+main:has(> #saiba) ~ .footer h2 { margin-bottom: 6px; font-size: 0.9375rem; }
+main:has(> #saiba) ~ .footer li { margin-bottom: 2px; }
+main:has(> #saiba) ~ .footer .footer-legal { max-width: none; margin-top: 12px; padding-top: 10px; font-size: 0.75rem; }
+main:has(> #saiba) ~ .footer .footer-up { top: -20px; width: 40px; height: 40px; }
+@media (max-width: 640px) {
+  main:has(> #saiba) ~ .footer .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  main:has(> #saiba) ~ .footer .footer-cols > :first-child { grid-column: 1 / -1; }
 }
 
 /* ---------- Rodapé ---------- */
