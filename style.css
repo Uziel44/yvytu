@@ -763,9 +763,37 @@ h2 { font-size: clamp(2.125rem, 4vw, 3.5rem); margin-bottom: 40px; }
 .ind-acc .acc-trigger { gap: 12px; min-height: 44px; padding: 6px 16px; font-size: 0.9375rem; }
 .ind-acc .acc-trigger .ind-icon { width: 28px; height: 28px; margin: 0; padding: 5px; border-radius: 6px; background: var(--azul); color: var(--branco); transform: none; }
 .ind-acc .ind-seta { margin-left: auto; }
-.ind-texto { padding: 0 16px 10px 56px; }
-.ind-texto p { max-width: 110ch; margin-bottom: 4px; font-size: 0.875rem; line-height: 1.55; }
+/* cada tarjeta se divide no centro: texto à esquerda, os 4 filtros da indústria à direita */
+.ind-corpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+.ind-texto { align-self: center; padding: 4px 32px 16px 56px; }
+.ind-texto p { max-width: 58ch; margin-bottom: 8px; font-size: 0.9375rem; line-height: 1.6; }
 .ind-texto .more { font-size: 0.875rem; }
+.ind-filtros { container-type: inline-size; padding: 8px 16px 16px 32px; border-left: 1px solid var(--linha); }
+.ind-filtros ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+@container (min-width: 440px) { .ind-filtros ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ind-filtros a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  background: var(--branco);
+  color: var(--tinta);
+  text-decoration: none;
+  transition: border-color 0.25s, box-shadow 0.35s var(--ease), translate 0.35s var(--ease);
+}
+.ind-filtros a:hover, .ind-filtros a:focus-visible { translate: 0 -4px; border-color: var(--azul); box-shadow: 0 10px 22px -10px rgb(3 74 166 / 0.45); }
+.ind-filtros img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--fundo); transition: transform 0.5s var(--ease); }
+.ind-filtros a:hover img { transform: scale(1.06); }
+.ind-filtros span { display: block; padding: 8px 10px 10px; line-height: 1.25; }
+.ind-filtros small { display: block; margin-bottom: 2px; color: var(--azul); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.ind-filtros strong { display: block; font-size: 0.8125rem; font-weight: 700; }
+@media (max-width: 899px) {
+  .ind-corpo { grid-template-columns: minmax(0, 1fr); }
+  .ind-texto { padding-right: 16px; }
+  .ind-filtros { padding: 16px; border-top: 1px solid var(--linha); border-left: 0; }
+}
 @media (max-width: 640px) { .ind-texto { padding-inline: 16px; } }
 
 /* buscador no alto da capa */
@@ -1188,6 +1216,7 @@ main:has(> #saiba) ~ .footer .footer-up { top: -20px; width: 40px; height: 40px;
 
 /* ---------- Flutuantes ---------- */
 .side-tab {
+  --h: 44px; /* espessura da aba (já girada) */
   position: fixed;
   right: 0;
   top: 55%;
@@ -1220,7 +1249,6 @@ main:has(> #saiba) ~ .footer .footer-up { top: -20px; width: 40px; height: 40px;
   bottom: 24px;
   z-index: 30;
   display: grid;
-  --h: 44px; /* espessura da aba (já girada) */
   place-items: center;
   width: 60px;
   height: 60px;
