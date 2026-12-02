@@ -11,6 +11,7 @@
   const html = document.documentElement;
   // caminho até a página inicial (vazio quando já estamos nela)
   const casa = document.body.dataset.home || "";
+  const raiz = casa.replace(/index\.html$/, ""); // pasta da home vista das páginas internas (produtos/, industrias/)
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -439,7 +440,7 @@
   }
 
   if (casa) {
-    CATEGORIAS.forEach(([nome, pagina]) => sugerirCategoria(nome, 0, () => (window.location.href = pagina)));
+    CATEGORIAS.forEach(([nome, pagina]) => sugerirCategoria(nome, 0, () => (window.location.href = `${raiz}produtos/${pagina}`)));
   } else {
     familias.forEach(({ item, chave, nome }) =>
       sugerirCategoria(nome, $$(".lines li", item).length, () => irParaCategoria(chave)),
@@ -482,10 +483,14 @@
 
   if (casa) {
     FICHAS.forEach(([titulo, url, grupo]) => {
-      indice.push({ titulo, texto: "Ficha do produto", grupo, url });
+      indice.push({ titulo, texto: "Ficha do produto", grupo, url: `${raiz}produtos/${url}` });
     });
     CATEGORIAS.forEach(([titulo, url, extra]) => {
-      indice.push({ titulo, texto: "Ver a página da categoria", grupo: "Produtos", extra, url });
+      indice.push({ titulo, texto: "Ver a página da categoria", grupo: "Produtos", extra, url: `${raiz}produtos/${url}` });
+    });
+    // as indústrias têm página própria
+    [["Farmacêutica", "farmaceutica"], ["Hospitalar", "hospitalar"], ["Alimentícia", "alimenticia"], ["Energética", "energetica"], ["Automotiva", "automotiva"]].forEach(([titulo, id]) => {
+      indice.push({ titulo, texto: "Indústria atendida pela YVYTU", grupo: "Indústrias", url: `${raiz}industrias/index.html#${id}` });
     });
   }
 
@@ -637,7 +642,6 @@
     produtos: $('[data-mega="produtos"]'),
     industrias: $('[data-mega="industrias"]'),
     sobre: $('[data-mega="sobre"]'),
-    saiba: $('[data-nav="saiba"]'),
   };
 
   const espiao = new IntersectionObserver(
@@ -755,9 +759,57 @@
     $$(".step").forEach((cartao) => verPassos.observe(cartao));
   }
 
+  /* ------------------------------------ abas dos tipos de filtro (produtos/filtros.html) */
+  const abasTipo = $$("[data-tipo-aba]");
+  if (abasTipo.length) {
+    const chaves = abasTipo.map((aba) => aba.dataset.tipoAba);
+
+    function escolherTipo(chave, { foco = false, historico = true } = {}) {
+      abasTipo.forEach((aba) => {
+        const ativa = aba.dataset.tipoAba === chave;
+        aba.setAttribute("aria-selected", String(ativa));
+        aba.tabIndex = ativa ? 0 : -1;
+        if (ativa && foco) aba.focus();
+      });
+      $$("[data-tipo]").forEach((el) => {
+        el.hidden = el.dataset.tipo !== chave;
+      });
+      // o menu lateral mostra o tipo escolhido: destaque e as linhas abertas embaixo dele
+      chaves.forEach((c) => {
+        const link = $(`.side > ul > li > ul > li > a[href="filtros-${c}.html"]`);
+        if (!link) return;
+        const ativo = c === chave;
+        link.parentElement.classList.toggle("is-open", ativo);
+        if (ativo) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+      if (historico) history.replaceState(null, "", `#${chave}`);
+    }
+
+    abasTipo.forEach((aba, i) => {
+      aba.addEventListener("click", () => escolherTipo(aba.dataset.tipoAba));
+      aba.addEventListener("keydown", (e) => {
+        const destino = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: chaves.length - 1 }[e.key];
+        if (destino === undefined) return;
+        e.preventDefault();
+        escolherTipo(chaves[(destino + chaves.length) % chaves.length], { foco: true });
+      });
+    });
+
+    const pedido = location.hash.slice(1);
+    escolherTipo(chaves.includes(pedido) ? pedido : chaves[0], { historico: false });
+  }
+
   /* ------------------------------------ menu lateral das páginas de produtos */
   const lateral = $(".side");
   if (lateral) {
+    // o menu acompanha a rolagem da página; em tela baixa ele rola por dentro, e o Lenis precisa deixar a roda do mouse agir nele
+    const verRolagemInterna = () => lateral.toggleAttribute("data-lenis-prevent", lateral.scrollHeight > lateral.clientHeight + 1);
+    verRolagemInterna();
+    window.addEventListener("resize", verRolagemInterna);
+    lateral.addEventListener("transitionend", verRolagemInterna);
+    new MutationObserver(verRolagemInterna).observe(lateral, { attributes: true, subtree: true, attributeFilter: ["class", "aria-current"] });
+
     let abrirDepois = 0;
     let fecharDepois = 0;
     let pendente = null;
