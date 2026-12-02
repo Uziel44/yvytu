@@ -1195,20 +1195,24 @@ main:has(> #saiba) ~ .footer .footer-up { top: -20px; width: 40px; height: 40px;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 20px 10px;
+  height: var(--h);
+  padding: 0 20px;
   border: 0;
-  /* o texto é girado 180°, por isso os cantos aparecem à esquerda */
-  border-radius: 0 16px 16px 0;
+  /* a aba é desenhada deitada e girada -90° (texto de baixo para cima). Não usa writing-mode porque
+     alguns navegadores o ignoram em <button>, e a aba aparecia deitada e de cabeça para baixo.
+     O topo do botão vira o lado esquerdo, por isso os cantos arredondados ficam em cima. */
+  border-radius: 16px 16px 0 0;
   background: var(--azul);
   color: var(--branco);
   font-size: 0.875rem;
   font-weight: 700;
-  writing-mode: vertical-rl;
-  transform: translateY(-50%) rotate(180deg);
-  transition: padding 0.3s var(--ease), background-color 0.25s;
+  white-space: nowrap;
+  /* gira em torno do centro e encosta na borda direita (metade da largura menos metade da espessura) */
+  transform: translate(calc(50% - var(--h) / 2), -50%) rotate(-90deg);
+  transition: height 0.3s var(--ease), transform 0.3s var(--ease), background-color 0.25s;
 }
-.side-tab svg { width: 18px; height: 18px; }
-.side-tab:hover { padding-inline: 14px; background: var(--azul-vivo); }
+.side-tab svg { width: 18px; height: 18px; rotate: -90deg; } /* a seta continua apontando para a página */
+.side-tab:hover { --h: 52px; background: var(--azul-vivo); }
 
 .fab {
   position: fixed;
@@ -1216,6 +1220,7 @@ main:has(> #saiba) ~ .footer .footer-up { top: -20px; width: 40px; height: 40px;
   bottom: 24px;
   z-index: 30;
   display: grid;
+  --h: 44px; /* espessura da aba (já girada) */
   place-items: center;
   width: 60px;
   height: 60px;
