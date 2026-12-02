@@ -2337,6 +2337,7 @@ html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
 .tipo-linhas .lines { gap: 12px; }
 .tipo-linhas .lines li { gap: 8px; padding: 12px; }
 .tipo-linhas .lines img { height: 130px; }
+.tipo-linhas .lines li.sem-foto::before { height: 130px; } /* o espaço da foto ausente tem a mesma altura das fotos */
 .tipo-linhas .lines strong { margin-bottom: 6px; padding-bottom: 6px; font-size: 1rem; }
 .tipo-linhas .lines span { font-size: 0.875rem; line-height: 1.45; }
 @media (min-width: 900px) {

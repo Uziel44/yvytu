@@ -379,7 +379,7 @@
   ];
 
   familias.forEach(({ item, chave, nome }) => {
-    $$(".lines li", item).forEach((li) => {
+    $$(".lines li:not([data-vazio])", item).forEach((li) => {
       indice.push({
         titulo: $("strong", li).textContent,
         texto: $("span", li).textContent,
@@ -443,7 +443,7 @@
     CATEGORIAS.forEach(([nome, pagina]) => sugerirCategoria(nome, 0, () => (window.location.href = `${raiz}produtos/${pagina}`)));
   } else {
     familias.forEach(({ item, chave, nome }) =>
-      sugerirCategoria(nome, $$(".lines li", item).length, () => irParaCategoria(chave)),
+      sugerirCategoria(nome, $$(".lines li:not([data-vazio])", item).length, () => irParaCategoria(chave)),
     );
   }
 
