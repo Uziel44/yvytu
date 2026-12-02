@@ -237,6 +237,73 @@
     });
   });
 
+  /* ------------------------------------------------- fotos dos produtos */
+  // as páginas com galeria ganham um visor ampliado, criado aqui para não repetir o HTML em cada página
+  const galerias = $$("[data-galeria]");
+  if (galerias.length) {
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      `<dialog class="visor" id="dlg-galeria" aria-label="Fotos do produto" data-lenis-prevent>
+        <button class="dlg-close" type="button" data-close><span>Fechar</span><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        <div class="visor-palco">
+          <button class="visor-nav visor-ant" type="button" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <img alt="" decoding="async">
+          <button class="visor-nav visor-prox" type="button" aria-label="Próxima foto"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="visor-info" role="status"><strong data-visor-nome></strong> · <span data-visor-n></span></p>
+      </dialog>`,
+    );
+
+    const visor = $("#dlg-galeria");
+    const imagem = $("img", visor);
+    const nome = $("[data-visor-nome]", visor);
+    const numero = $("[data-visor-n]", visor);
+    let fotos = [];
+    let atual = 0;
+
+    const mostrar = (i) => {
+      atual = (i + fotos.length) % fotos.length;
+      imagem.src = fotos[atual].href;
+      imagem.alt = $("img", fotos[atual]).alt;
+      numero.textContent = `${atual + 1} de ${fotos.length}`;
+      // deixa a próxima já carregando
+      new Image().src = fotos[(atual + 1) % fotos.length].href;
+    };
+
+    galerias.forEach((grade) => {
+      grade.addEventListener("click", (e) => {
+        const link = e.target.closest("a");
+        if (!link) return;
+        e.preventDefault();
+        fotos = $$("a", grade);
+        nome.textContent = grade.dataset.legenda;
+        mostrar(fotos.indexOf(link));
+        fecharMega();
+        visor.showModal();
+        lenis?.stop();
+        html.style.overflow = "hidden";
+      });
+    });
+
+    $(".visor-ant", visor).addEventListener("click", () => mostrar(atual - 1));
+    $(".visor-prox", visor).addEventListener("click", () => mostrar(atual + 1));
+    visor.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") mostrar(atual - 1);
+      if (e.key === "ArrowRight") mostrar(atual + 1);
+    });
+    // clique fora da foto e dos botões fecha
+    visor.addEventListener("click", (e) => {
+      if (!e.target.closest("img, button")) visor.close();
+    });
+    // no celular, deslizar troca de foto
+    let inicioX = 0;
+    visor.addEventListener("touchstart", (e) => (inicioX = e.changedTouches[0].clientX), { passive: true });
+    visor.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - inicioX;
+      if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
   /* -------------------------------------------------------------- janelas */
   const dialogos = $$("dialog");
 
@@ -307,7 +374,7 @@
     ["Filtros finos", "filtros-finos.html", "fino multibolsa plissado miniplissado diedro bg pgf rgf yp"],
     ["Filtros absolutos", "filtros-absolutos.html", "absoluto hepa plissado miniplissado monobloco pgh rgh ygh ke"],
     ["Filtros especiais", "filtros-especiais.html", "especial cartucho coalescente projeto"],
-    ["Complementos", "complementos.html", "complemento carvao ativado caixa duto terminal caixilho cp"],
+    ["Complementos", "complementos.html", "complemento carvao ativado caixa duto terminal ventilacao caixilho cp"],
   ];
 
   familias.forEach(({ item, chave, nome }) => {
