@@ -759,47 +759,6 @@
     $$(".step").forEach((cartao) => verPassos.observe(cartao));
   }
 
-  /* ------------------------------------ abas dos tipos de filtro (produtos/filtros.html) */
-  const abasTipo = $$("[data-tipo-aba]");
-  if (abasTipo.length) {
-    const chaves = abasTipo.map((aba) => aba.dataset.tipoAba);
-
-    function escolherTipo(chave, { foco = false, historico = true } = {}) {
-      abasTipo.forEach((aba) => {
-        const ativa = aba.dataset.tipoAba === chave;
-        aba.setAttribute("aria-selected", String(ativa));
-        aba.tabIndex = ativa ? 0 : -1;
-        if (ativa && foco) aba.focus();
-      });
-      $$("[data-tipo]").forEach((el) => {
-        el.hidden = el.dataset.tipo !== chave;
-      });
-      // o menu lateral mostra o tipo escolhido: destaque e as linhas abertas embaixo dele
-      chaves.forEach((c) => {
-        const link = $(`.side > ul > li > ul > li > a[href="filtros-${c}.html"]`);
-        if (!link) return;
-        const ativo = c === chave;
-        link.parentElement.classList.toggle("is-open", ativo);
-        if (ativo) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
-      });
-      if (historico) history.replaceState(null, "", `#${chave}`);
-    }
-
-    abasTipo.forEach((aba, i) => {
-      aba.addEventListener("click", () => escolherTipo(aba.dataset.tipoAba));
-      aba.addEventListener("keydown", (e) => {
-        const destino = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: chaves.length - 1 }[e.key];
-        if (destino === undefined) return;
-        e.preventDefault();
-        escolherTipo(chaves[(destino + chaves.length) % chaves.length], { foco: true });
-      });
-    });
-
-    const pedido = location.hash.slice(1);
-    escolherTipo(chaves.includes(pedido) ? pedido : chaves[0], { historico: false });
-  }
-
   /* ------------------------------------ menu lateral das páginas de produtos */
   const lateral = $(".side");
   if (lateral) {
@@ -807,86 +766,6 @@
     const verRolagemInterna = () => lateral.toggleAttribute("data-lenis-prevent", lateral.scrollHeight > lateral.clientHeight + 1);
     verRolagemInterna();
     window.addEventListener("resize", verRolagemInterna);
-    lateral.addEventListener("transitionend", verRolagemInterna);
-    new MutationObserver(verRolagemInterna).observe(lateral, { attributes: true, subtree: true, attributeFilter: ["class", "aria-current"] });
-
-    let abrirDepois = 0;
-    let fecharDepois = 0;
-    let pendente = null;
-    let ancora = null; // onde estava o cursor na última troca
-    let cursor = { x: 0, y: 0 };
-
-    function restaurar() {
-      clearTimeout(abrirDepois);
-      pendente = ancora = null;
-      lateral.style.minHeight = "";
-      lateral.classList.remove("is-peeking");
-      $$("li.is-peek", lateral).forEach((li) => li.classList.remove("is-peek"));
-    }
-
-    // abre só um caminho: o item apontado, os seus pais e, dentro dele, a página atual
-    function espiar(li) {
-      // o menu não encolhe enquanto está em uso: o cursor não fica "do lado de fora"
-      lateral.style.minHeight = `${Math.max(parseFloat(lateral.style.minHeight) || 0, lateral.offsetHeight)}px`;
-      $$("li.is-peek", lateral).forEach((outro) => outro.classList.remove("is-peek"));
-      for (let e = li; e !== lateral; e = e.parentElement) if (e.tagName === "LI") e.classList.add("is-peek");
-      $$("li.is-open", li).forEach((dentro) => dentro.classList.add("is-peek"));
-      lateral.classList.add("is-peeking");
-    }
-
-    const grupo = (alvo) => {
-      const li = alvo.closest("li > a")?.parentElement;
-      return li && $(":scope > ul", li) ? li : null;
-    };
-
-    // há uma lista aberta acima? então abrir este grupo vai fazê-lo subir
-    const vaiSubir = (li) =>
-      $$("li", lateral).some(
-        (outro) =>
-          !outro.contains(li) &&
-          !li.contains(outro) &&
-          outro.compareDocumentPosition(li) & Node.DOCUMENT_POSITION_FOLLOWING &&
-          $(":scope > ul", outro)?.offsetHeight > 0,
-      );
-
-    if (temMouse) {
-      lateral.addEventListener("mousemove", (e) => {
-        cursor = { x: e.clientX, y: e.clientY };
-        // depois de uma troca o menu encolhe sob o cursor: só voltamos a trocar quando
-        // a pessoa entra no grupo aberto ou se afasta de verdade
-        if (ancora) {
-          const longe = Math.hypot(cursor.x - ancora.x, cursor.y - ancora.y) > 48;
-          if (!longe && !ancora.li.contains(e.target)) return;
-          ancora = null;
-        }
-        const li = grupo(e.target);
-        if (li === pendente) return;
-        clearTimeout(abrirDepois);
-        pendente = li;
-        if (!li) return;
-        // pequena espera: passar de raspão não abre nada. Se o item vai subir, espera
-        // um pouco mais, para dar tempo de clicar nele
-        abrirDepois = setTimeout(() => {
-          pendente = null;
-          espiar(li);
-          ancora = { li, ...cursor };
-        }, vaiSubir(li) ? 350 : 150);
-      });
-      lateral.addEventListener("mouseenter", () => clearTimeout(fecharDepois));
-      lateral.addEventListener("mouseleave", () => {
-        clearTimeout(abrirDepois);
-        pendente = null;
-        fecharDepois = setTimeout(restaurar, 300);
-      });
-    }
-
-    lateral.addEventListener("focusin", (e) => {
-      const li = e.target.matches(":focus-visible") && grupo(e.target);
-      if (li) espiar(li);
-    });
-    lateral.addEventListener("focusout", (e) => {
-      if (!lateral.contains(e.relatedTarget)) restaurar();
-    });
   }
 
   if (!animar) return;

@@ -2062,15 +2062,12 @@ html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
 
 .side a:focus-visible { outline-offset: -2px; }
 
-/* ramos fechados ficam recolhidos; abrem um momento ao passar o mouse ou com o teclado */
+/* o menu é fixo: não muda ao passar o mouse. Nas páginas de um grupo mostra só esse grupo,
+   com aberto o caminho da página atual; no índice de produtos, os grupos e seus subitens */
 @media (min-width: 900px) {
-  .side li:has(> ul) { display: grid; grid-template-rows: auto 0fr; transition: grid-template-rows 0.35s var(--ease); }
-  .side li > ul { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s 0.35s; }
-  /* ao apontar, só o caminho apontado fica aberto; ao sair, volta o da página */
-  .side:not(.is-peeking) li:is(.is-open, .is-expanded):has(> ul),
-  .side li.is-peek:has(> ul) { grid-template-rows: auto 1fr; }
-  .side:not(.is-peeking) li:is(.is-open, .is-expanded) > ul,
-  .side li.is-peek > ul { visibility: visible; transition-delay: 0s; }
+  .side li > ul { display: none; }
+  .side li:is(.is-open, .is-expanded) > ul { display: block; }
+  .side-fixo > ul > li { padding-block: 0; border-top: 0; }
 }
 
 /* cartão de produto que tem ficha: o cartão inteiro é clicável */
@@ -2275,13 +2272,16 @@ html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
 }
 
 /* =============================================================================
-   FILTROS (produtos/filtros.html), nas proporções de fcr.it: abas no alto e centralizadas,
+   FILTROS (produtos/filtros-grossos|finos|absolutos|especiais.html), nas proporções de fcr.it: abas no alto e centralizadas,
    banner baixo (1110 x 167), texto pequeno e cartões compactos em 4 colunas
    ========================================================================== */
 .tipos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 24px; }
 .tipo-aba {
+  display: inline-flex;
+  align-items: center;
   min-height: 30px;
   padding: 0 12px;
+  text-decoration: none;
   border: 1px solid var(--marinho);
   border-radius: 4px;
   background: var(--branco);
@@ -2295,15 +2295,18 @@ html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
 }
 @media (pointer: coarse) { .tipo-aba { min-height: 44px; } }
 .tipo-aba:hover { background: var(--tint); }
-.tipo-aba[aria-selected="true"] { background: var(--marinho); color: var(--branco); }
+.tipo-aba[aria-current="page"] { background: var(--marinho); color: var(--branco); }
 
 .tipo-banner {
   position: relative;
-  aspect-ratio: 1110 / 167;
+  aspect-ratio: 1110 / 118; /* 1032 x 110 px na tela de 1536: o tamanho que o cliente aprovou na captura */
   overflow: hidden;
-  border-bottom: 13px solid var(--marinho);
-  background: var(--marinho);
+  border-bottom: 13px solid var(--cor, var(--marinho));
+  background: var(--cor, var(--marinho));
 }
+/* cada categoria usa a cor da sua barra (Mantas azul, Filtros marinho, Complementos verde) */
+.tipo-banner.cor-mantas { --cor: var(--azul-vivo); }
+.tipo-banner.cor-complementos { --cor: #23803c; }
 .tipo-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tipo-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(5 18 48 / 0.6), transparent 60%); }
 .tipo-banner h2 {
@@ -2322,11 +2325,11 @@ html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
 @media (max-width: 640px) {
   .tipo-banner { aspect-ratio: auto; height: 110px; } /* no celular o banner fica mais alto que a proporção do computador */
 }
-/* menu lateral: o tipo escolhido nas abas fica em destaque */
-.side ul ul li.is-open > a[aria-current="true"] { color: var(--azul); font-weight: 700; text-decoration: underline; }
+/* menu lateral: o tipo da página aberta (Grossos, Finos...) fica em destaque */
+.side > ul > li > ul > li.is-open > a[aria-current="page"] { color: var(--azul); font-weight: 700; text-decoration: underline; }
 
-.tipo-texto { margin-top: 12px; }
-.tipo-texto p { max-width: none; margin-bottom: 4px; font-size: 0.875rem; line-height: 1.6; }
+.tipo-texto { margin-top: 28px; } /* o texto fica depois dos cartões, antes da caixa "Precisa de ajuda?" */
+.tipo-texto p { max-width: none; margin-bottom: 6px; font-size: 0.875rem; line-height: 1.6; }
 .tipo-texto .lead { max-width: none; color: var(--tinta); font-size: 0.875rem; font-weight: 600; }
 .tipo-texto .more { margin-top: 4px; font-size: 0.875rem; }
 

@@ -87,7 +87,7 @@
             </ul>
           </div>
           <div>
-            <a class="mega-head" href="filtros.html">Filtros<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="mega-head" href="filtros-grossos.html">Filtros<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <div class="mega-subcols">
               <div>
                 <a class="mega-sub" href="filtros-grossos.html">Grossos</a>
@@ -185,7 +185,7 @@
   <nav class="trio" aria-label="Categorias principais">
     <ul class="wrap">
       <li class="trio-mantas"><a href="mantas.html"><span>Mantas</span></a></li>
-      <li class="trio-filtros"><a href="filtros.html" aria-current="true"><span>Filtros</span></a></li>
+      <li class="trio-filtros"><a href="filtros-grossos.html" aria-current="true"><span>Filtros</span></a></li>
       <li class="trio-complementos"><a href="complementos.html"><span>Complementos</span></a></li>
     </ul>
   </nav>
@@ -194,17 +194,9 @@
     <div id="inicio"></div>
 
     <div class="wrap catalogo">
-      <nav class="side" aria-label="Categorias de produtos">
-        <a class="side-title" href="index.html">Produtos</a>
+      <nav class="side side-fixo" aria-label="Categorias de produtos">
         <ul>
-          <li><a href="mantas.html">Mantas</a>
-            <ul>
-              <li><a href="mantas.html#linha-mkt">Linha MKT - Kraft perfurado</a></li>
-              <li><a href="mantas.html#linha-mv">Linha MVP - Fibra de vidro</a></li>
-              <li><a href="mantas.html#linha-ms">Linha MST - Fibra sintética</a></li>
-            </ul>
-          </li>
-          <li class="is-open"><a href="filtros.html">Filtros</a>
+          <li class="is-open"><a href="filtros-grossos.html">Filtros</a>
             <ul>
               <li><a href="filtros-grossos.html">Grossos</a>
                 <ul>
@@ -239,35 +231,22 @@
               </li>
             </ul>
           </li>
-          <li><a href="complementos.html">Complementos</a>
-            <ul>
-              <li><a href="complementos.html#linha-cp">Linha C - Carvão ativado</a></li>
-              <li><a href="complementos.html#caixa-duto">Linha D - Caixa para duto</a></li>
-              <li><a href="complementos.html#caixas-terminais">Linha CT - Caixas terminais</a></li>
-              <li><a href="complementos.html#caixilhos">Caixilhos</a></li>
-            </ul>
-          </li>
-          <li><a href="index.html#nomenclatura">Nossa nomenclatura</a></li>
         </ul>
       </nav>
 
       <div class="catalogo-body">
-        <h1>Filtros especiais</h1>
-        <p class="lead">Cartuchos, coalescentes e projetos desenvolvidos para a sua necessidade.</p>
+        <h1 class="sr">Filtros especiais</h1>
 
-        <div class="big-cards">
-          <article class="big-card sem-foto" id="sobre-a-categoria">
-            <div class="big-card-text">
-              <p>Nem toda instalação se resolve com um filtro de linha. Medidas fora do padrão, condições de operação específicas ou a presença de líquidos e névoas no ar pedem soluções próprias, pensadas para o processo.</p>
-              <p>Os filtros de cartucho têm o meio filtrante plissado em formato cilíndrico, o que concentra uma grande área filtrante em pouco espaço. São usados em coletores de pó e em processos industriais com muita carga de partículas, e alguns modelos permitem limpeza antes da troca.</p>
-              <p>Os coalescentes separam névoas e gotículas, como água ou óleo, arrastadas pelo ar ou por gases. O meio filtrante faz as gotas pequenas se juntarem em gotas maiores, que escoam e saem do fluxo.</p>
-              <p>Desenvolvemos projetos especiais a partir da sua necessidade. Para avaliar o caso, informe o ambiente ou o processo, o tipo de contaminante, a vazão, a temperatura, as dimensões disponíveis e, se houver, o filtro usado hoje.</p>
-            </div>
-          </article>
-        </div>
+        <nav class="tipos" aria-label="Tipos de filtro">
+          <a class="tipo-aba" href="filtros-grossos.html">Filtros grossos</a>
+          <a class="tipo-aba" href="filtros-finos.html">Filtros finos</a>
+          <a class="tipo-aba" href="filtros-absolutos.html">Filtros absolutos</a>
+          <a class="tipo-aba" href="filtros-especiais.html" aria-current="page">Filtros especiais</a>
+        </nav>
 
-        <section class="category-lines" id="linhas-da-categoria" data-familia="Filtros especiais" data-key="especiais">
-          <h2>Tipos</h2>
+        <div class="tipo-banner"><img src="../img/banners/filtros-especiais.jpg" width="1600" height="170" alt="" fetchpriority="high"><h2>Filtros especiais</h2></div>
+
+        <section class="category-lines tipo-linhas" id="linhas-da-categoria" data-familia="Filtros especiais" data-key="especiais" aria-label="Tipos">
           <ul class="lines">
             <li id="cartuchos"><img class="foto" src="../img/fotos/cartucho/9231-p.webp" width="520" height="346" loading="lazy" alt=""><p><strong>Cartuchos</strong><span>Filtro especial</span></p></li>
             <li id="coalescentes" class="sem-foto"><p><strong>Coalescentes</strong><span>Filtro especial</span></p></li>
@@ -293,6 +272,14 @@
             <li style="--ar:0.665"><a href="../img/fotos/cartucho/9241.webp" aria-label="Ampliar foto 14 de 14"><img src="../img/fotos/cartucho/9241-p.webp" width="346" height="520" loading="lazy" alt="Filtro de cartucho, foto 14 de 14."></a></li>
           </ul>
         </section>
+
+        <div class="tipo-texto">
+          <p class="lead">Cartuchos, coalescentes e projetos desenvolvidos para a sua necessidade.</p>
+          <p>Nem toda instalação se resolve com um filtro de linha. Medidas fora do padrão, condições de operação específicas ou a presença de líquidos e névoas no ar pedem soluções próprias, pensadas para o processo.</p>
+          <p>Os filtros de cartucho têm o meio filtrante plissado em formato cilíndrico, o que concentra uma grande área filtrante em pouco espaço. São usados em coletores de pó e em processos industriais com muita carga de partículas, e alguns modelos permitem limpeza antes da troca.</p>
+          <p>Os coalescentes separam névoas e gotículas, como água ou óleo, arrastadas pelo ar ou por gases. O meio filtrante faz as gotas pequenas se juntarem em gotas maiores, que escoam e saem do fluxo.</p>
+          <p>Desenvolvemos projetos especiais a partir da sua necessidade. Para avaliar o caso, informe o ambiente ou o processo, o tipo de contaminante, a vazão, a temperatura, as dimensões disponíveis e, se houver, o filtro usado hoje.</p>
+        </div>
 
         <div class="help">
           <div>
@@ -363,7 +350,7 @@
           <summary>Produtos<svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
           <a href="index.html">Visão geral</a>
           <a href="mantas.html">Mantas</a>
-          <a href="filtros.html">Filtros</a>
+          <a href="filtros-grossos.html">Filtros</a>
           <a href="complementos.html">Complementos</a>
         </details>
         <details>
