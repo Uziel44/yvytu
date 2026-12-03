@@ -2271,6 +2271,25 @@ html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
   .ind-card { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 
+/* "Ver detalhes" e "Fale conosco" lado a lado no cartão de cada indústria */
+.ind-acoes { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+
+/* =============================================================================
+   PÁGINA DE CADA INDÚSTRIA (industrias/farmaceutica.html...): introdução, filtros indicados
+   e seções para o texto detalhado
+   ========================================================================== */
+.ind-detalhe h1 { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; font-size: clamp(1.75rem, 3vw, 2.25rem); }
+.ind-detalhe h1 svg { flex-shrink: 0; width: 40px; height: 40px; padding: 8px; border-radius: 10px; background: var(--azul); color: var(--branco); fill: currentColor; }
+.ind-detalhe .lead { max-width: none; font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+.ind-detalhe p { max-width: 80ch; }
+.ind-intro p, .ind-secao p { margin-bottom: 12px; }
+.ind-intro p a { color: var(--azul-link); font-weight: 600; text-underline-offset: 4px; }
+.ind-intro p a:hover { color: var(--azul); }
+.ind-secao { margin-top: 36px; }
+.ind-secao h2 { margin-bottom: 12px; font-size: 1.5rem; }
+.ind-detalhe .ind-filtros { padding: 0; border: 0; }
+.ind-detalhe .ind-filtros h2 { margin-bottom: 14px; }
+
 /* =============================================================================
    FILTROS (produtos/filtros-grossos|finos|absolutos|especiais.html), nas proporções de fcr.it: abas no alto e centralizadas,
    banner baixo (1110 x 167), texto pequeno e cartões compactos em 4 colunas

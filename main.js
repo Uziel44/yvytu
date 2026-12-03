@@ -490,7 +490,7 @@
     });
     // as indústrias têm página própria
     [["Farmacêutica", "farmaceutica"], ["Hospitalar", "hospitalar"], ["Alimentícia", "alimenticia"], ["Energética", "energetica"], ["Automotiva", "automotiva"]].forEach(([titulo, id]) => {
-      indice.push({ titulo, texto: "Indústria atendida pela YVYTU", grupo: "Indústrias", url: `${raiz}industrias/index.html#${id}` });
+      indice.push({ titulo, texto: "Indústria atendida pela YVYTU", grupo: "Indústrias", url: `${raiz}industrias/${id}.html` });
     });
   }
 
