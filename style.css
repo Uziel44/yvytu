@@ -1866,8 +1866,8 @@ html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
 
 .catalogo {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 40px;
+  grid-template-columns: 232px minmax(0, 1fr); /* largura para cada linha do menu caber em um renglão só */
+  gap: 24px;
   align-items: start;
   padding-block: 32px var(--secao);
 }
@@ -1937,72 +1937,6 @@ html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
 .big-card-photo img { width: 100%; height: 100%; object-fit: contain; }
 .big-card h2 { margin-bottom: 12px; color: var(--marinho); font-size: 1.5rem; font-weight: 700; }
 .big-card p { max-width: 68ch; font-size: 0.9375rem; line-height: 1.65; }
-
-/* nomenclatura: as letras do código em blocos, como no logo */
-.code { margin-top: 64px; padding: 40px; border-radius: var(--raio); background: var(--tint); }
-.code h2 { margin-bottom: 12px; font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 700; }
-.code > p { max-width: 62ch; }
-.code-example { display: flex; gap: 8px; margin: 28px 0 32px; padding: 0; list-style: none; }
-.code-example li { flex: 1 1 0; min-width: 0; text-align: center; line-height: 1.4; }
-.code-example b {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 80px;
-  margin: 0 auto 12px;
-  border-radius: 10px;
-  background: var(--azul);
-  color: var(--branco);
-  font-size: 2.5rem;
-}
-.code-example span { display: block; color: var(--tinta); font-weight: 700; }
-.code-example em { color: var(--texto-suave); font-size: 0.9375rem; font-style: normal; }
-.code-title { margin-bottom: 12px; font-size: 1.125rem; font-weight: 700; letter-spacing: 0; }
-.code-table {
-  width: 100%;
-  margin-bottom: 12px;
-  overflow: hidden;
-  border-spacing: 0;
-  border-radius: var(--raio);
-  background: var(--branco);
-}
-.code-table th, .code-table td {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--linha);
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  text-align: left;
-}
-.code-table thead th { color: var(--texto-suave); font-weight: 600; }
-.code-table tbody tr:last-child > * { border-bottom: 0; }
-.code-table th:first-child { width: 1%; }
-.code-table b {
-  display: inline-grid;
-  place-items: center;
-  min-width: 36px;
-  height: 32px;
-  border-radius: 6px;
-  background: var(--azul);
-  color: var(--branco);
-}
-.code-table a, .code-also a { font-weight: 600; text-underline-offset: 4px; }
-.code .code-also { margin-bottom: 24px; }
-.code-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-.code-keys > div { padding: 20px; border-radius: var(--raio); background: var(--branco); }
-.code-keys h3 { margin-bottom: 12px; font-size: 1rem; font-weight: 700; letter-spacing: 0; }
-.code-keys dl { margin: 0; }
-.code-keys dl > div { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: center; padding-block: 5px; }
-.code-keys dt {
-  display: grid;
-  place-items: center;
-  height: 32px;
-  border-radius: 6px;
-  background: var(--tint);
-  color: var(--azul);
-  font-weight: 700;
-}
-.code-keys dd { margin: 0; font-size: 0.9375rem; line-height: 1.35; }
-.code .code-note { margin: 24px 0 0; }
 
 .big-card.sem-foto { grid-template-columns: minmax(0, 1fr); }
 
@@ -2128,10 +2062,6 @@ html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
   }
 }
 
-@media (max-width: 1100px) {
-  .code-keys { grid-template-columns: minmax(0, 1fr); }
-}
-
 @media (max-width: 899px) {
   .catalogo { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 20px; }
   /* o menu vira uma fileira com as categorias principais */
@@ -2165,11 +2095,6 @@ html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
   .sheet-data > div { gap: 4px; }
   .sheet-list { columns: 1; }
   .big-card { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
-  .code { margin-top: 40px; padding: 24px 16px; }
-  .code-example b { width: 56px; height: 64px; font-size: 2rem; }
-  .code-example span, .code-example em { font-size: 0.8125rem; }
-  .code-keys > div { padding: 16px; }
-  .code-table th, .code-table td { padding: 8px; font-size: 0.8125rem; }
   .help { padding: 24px 20px; }
 }
 
@@ -2354,11 +2279,14 @@ html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
 .tipo-texto .lead { max-width: none; color: var(--tinta); font-size: 0.875rem; font-weight: 600; }
 .tipo-texto .more { margin-top: 4px; font-size: 0.875rem; }
 
+/* frase de apresentação logo abaixo do banner, como na referência */
+.catalogo-body > .tipo-intro { max-width: none; margin: 12px 0 0; color: var(--texto); font-size: 0.875rem; line-height: 1.6; }
+
 .tipo-linhas { margin-top: 20px; }
 .tipo-linhas .lines { gap: 12px; }
 .tipo-linhas .lines li { gap: 8px; padding: 12px; }
-.tipo-linhas .lines img { height: 130px; }
-.tipo-linhas .lines li.sem-foto::before { height: 130px; } /* o espaço da foto ausente tem a mesma altura das fotos */
+.tipo-linhas .lines img { height: 145px; }
+.tipo-linhas .lines li.sem-foto::before { height: 145px; } /* o espaço da foto ausente tem a mesma altura das fotos */
 .tipo-linhas .lines strong { margin-bottom: 6px; padding-bottom: 6px; font-size: 1rem; }
 .tipo-linhas .lines span { font-size: 0.875rem; line-height: 1.45; }
 @media (min-width: 900px) {
@@ -2367,3 +2295,28 @@ html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
 @media (min-width: 1200px) {
   .tipo-linhas .lines { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* computador: o catálogo vai quase de borda a borda (o menu alinha com o logo) */
+@media (min-width: 900px) {
+  :root { --borda: 32px; --borda-dir: 64px; } /* à direita fica livre a aba "Precisa entrar em contato?" */
+  .wrap.catalogo, body:has(.catalogo) .trio > .wrap { width: auto; margin-inline: var(--borda) var(--borda-dir); }
+
+  /* menu lateral: letra legível e uma linha por nome */
+  .side ul ul { padding-left: 8px; }
+  .side ul ul a { font-size: 0.9375rem; line-height: 1.3; }
+  .side ul ul ul { padding-left: 8px; }
+  .side ul ul ul a, .side-fixo ul ul ul a { padding-block: 1px; padding-left: 8px; color: var(--texto); font-size: 0.84375rem; line-height: 1.35; text-indent: -8px; } /* se um nome quebrar, a segunda linha fica recuada */
+  .side ul ul a { text-wrap: balance; }
+  /* no índice de produtos o menu mostra todos os grupos: espaçamento justo para caber na tela */
+  .side:not(.side-fixo):has(ul ul ul) .side-title { padding-bottom: 6px; }
+  .side:not(.side-fixo):has(ul ul ul) > ul > li { padding-block: 4px; }
+  .side:not(.side-fixo):has(ul ul ul) > ul > li > a { padding-block: 1px; }
+  .side:not(.side-fixo):has(ul ul ul) ul ul a { padding-block: 2px; }
+  .side:not(.side-fixo):has(ul ul ul) > ul > li > ul > li > a { font-size: 0.875rem; line-height: 1.3; }
+
+  /* a grade ficou mais larga: o banner mantém a altura aprovada e as fotos crescem um pouco */
+  .tipo-banner { aspect-ratio: auto; height: clamp(88px, 7.7vw, 120px); }
+  .tipo-linhas .lines img, .tipo-linhas .lines li.sem-foto::before { height: clamp(145px, 10vw, 180px); }
+}
+@media (min-width: 900px) and (max-width: 1399px) { :root { --borda: 24px; } }
+@media (min-width: 900px) and (max-width: 1100px) { :root { --borda-dir: 24px; } }
