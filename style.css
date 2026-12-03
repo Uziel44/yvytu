@@ -2068,6 +2068,8 @@ html:has(.trio) { scroll-padding-top: calc(var(--header-h) + var(--barra-h)); }
   .side li > ul { display: none; }
   .side li:is(.is-open, .is-expanded) > ul { display: block; }
   .side-fixo > ul > li { padding-block: 0; border-top: 0; }
+  /* em Filtros as 15 linhas ficam sempre à mostra: espaçamento compacto para o menu caber na tela sem rolar */
+  .side-fixo ul ul ul a { padding-block: 1px; font-size: 0.8125rem; }
 }
 
 /* cartão de produto que tem ficha: o cartão inteiro é clicável */
